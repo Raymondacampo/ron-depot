@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 520" role="img">
+  <rect width="400" height="520" fill="#F6F7F9"/>
+  <rect x="24" y="24" width="352" height="472" rx="16" fill="#FFFFFF" stroke="#E2E5EA"/>
+  <rect x="168" y="56" width="64" height="34" rx="6" fill="#8A6A22"/>
+  <path d="M158 96h84l16 46v230c0 28-26 48-58 48s-58-20-58-48V142z" fill="#8A6A22"/>
+  <text x="200" y="470" text-anchor="middle" font-family="sans-serif" font-size="22" fill="#12141A">Espuma Dorada</text>
+</svg>

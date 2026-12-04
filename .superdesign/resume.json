@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "targets": {
+    "/": {
+      "targetKind": "existing-ui",
+      "projectId": "b43e784d-56d1-4a25-9db1-bdd104255d46",
+      "baselineDraftId": "8b0428ff-3f87-4661-9a8c-c05211b9a01f",
+      "activeDraftId": "bdfe8a2d-bf0a-4035-8321-0ca8a2db4d11",
+      "designSystemPath": ".superdesign/design-system.md",
+      "referenceIds": [
+        "public-brand-logo.jpg",
+        "961e8e48-2053-4d51-b92c-06f0e79f74f7",
+        "1a3776e3-3530-488d-9177-fce54178694b",
+        "27650b79-c688-4be2-81b9-ecb1694f843b"
+      ],
+      "brandAssets": {
+        "logo": {
+          "assetKey": "public-brand-logo.jpg",
+          "url": "https://vgbujcuwptvheqijyjbe.supabase.co/storage/v1/object/public/hmac-uploads/projects/b43e784d-56d1-4a25-9db1-bdd104255d46/brand-assets/public-brand-logo.jpg/logo.jpg",
+          "sourcePath": "public/brand/logo.jpg"
+        }
+      },
+      "contextFiles": [
+        ".superdesign/design-system.md",
+        "src/app/globals.css",
+        "src/app/[locale]/layout.tsx",
+        "src/app/[locale]/(shop)/page.tsx",
+        "src/components/layout/site-header.tsx",
+        "src/components/layout/nav-styles.ts",
+        "src/components/shop/brand-hero.tsx",
+        "src/components/shop/category-tile.tsx"
+      ],
+      "fingerprints": {
+        ".superdesign/design-system.md": "d839ba1fa463771d502332edce5fd4dd16675dec07fb1a508ac78e8c5ec6daa9",
+        "src/app/globals.css": "7e472de7d08774a455ea6dc08bc7010735957989caf0c7a0d7b45375e77bb72a",
+        "src/app/[locale]/layout.tsx": "ae9c875a8aa548c71379fea37986c5840bf6de7630b997999f943d957340bcb3",
+        "src/app/[locale]/(shop)/page.tsx": "2605f1e9cb411823af781ada3f9947375ea53090ca282406bde5caa8e3bd3543",
+        "src/components/layout/site-header.tsx": "5a2d51e2cb28d27bcb922be81d6eb8221e699e529a293a54c0e99fcb302fc4dd",
+        "src/components/layout/nav-styles.ts": "134721811c27d1d0293ebbbfc9e44b2c51e0215f5e5a9de288d558dd90529dbd",
+        "src/components/shop/brand-hero.tsx": "a80d7f95a18e18f5cc36666420cec97b67b0594e3d3de849ed9f7ba9f217f926",
+        "src/components/shop/category-tile.tsx": "f175112d5d6b6652039faa95e5ee36c8304b180abfaf0899358c8a0f4a67313b"
+      },
+      "components": [
+        {
+          "name": "SiteHeader",
+          "id": "8c5e3b5c-e98b-4447-ad92-909ece2b611d",
+          "sourcePath": "src/components/layout/site-header.tsx",
+          "logoAssetKey": "public-brand-logo.jpg"
+        }
+      ],
+      "drafts": {
+        "8b0428ff-3f87-4661-9a8c-c05211b9a01f": {
+          "title": "Current home hero",
+          "visualDirection": "pixel-perfect current home",
+          "currentVersion": 1
+        },
+        "bdfe8a2d-bf0a-4035-8321-0ca8a2db4d11": {
+          "title": "Ron Depot \u2014 Home",
+          "visualDirection": "navy stage, contained posters, crossfade, gentle zoom, no arrows",
+          "parentDraftId": "8b0428ff-3f87-4661-9a8c-c05211b9a01f",
+          "currentVersion": 1
+        }
+      },
+      "updatedAt": "2026-12-04T16:35:54.840131+00:00"
+    }
+  }
+}

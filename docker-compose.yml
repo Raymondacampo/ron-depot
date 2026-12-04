@@ -1,0 +1,14 @@
+services:
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: rondepot
+      POSTGRES_PASSWORD: rondepot
+      POSTGRES_DB: rondepot
+    ports:
+      - "5432:5432"
+    volumes:
+      - rondepot-pg:/var/lib/postgresql/data
+
+volumes:
+  rondepot-pg:
