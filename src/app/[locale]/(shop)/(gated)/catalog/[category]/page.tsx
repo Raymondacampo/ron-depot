@@ -3,7 +3,6 @@ import Image from "next/image";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 
-import { CategoryIcon } from "@/components/shop/category-icon";
 import { ProductCard } from "@/components/shop/product-card";
 import { LoadingLabel } from "@/components/shop/loading-label";
 import { getCategoryImageUrl, isCategorySlug } from "@/lib/catalog";
@@ -14,6 +13,7 @@ export const instant = false;
 async function CatalogResults({ category }: { category: string }) {
   const t = await getTranslations("Catalog");
   const labels = await getTranslations("Categories");
+  const taglines = await getTranslations("CategoryTaglines");
   if (!isCategorySlug(category)) {
     notFound();
   }
@@ -25,52 +25,61 @@ async function CatalogResults({ category }: { category: string }) {
 
   const imageUrl = getCategoryImageUrl(category);
   const title = labels(category);
+  const tagline = taglines(category);
 
   return (
-    <div className="mx-auto grid w-full max-w-6xl gap-6 px-4 py-8">
-      {imageUrl ? (
-        <div className="relative overflow-hidden rounded-2xl">
-          <div className="relative aspect-[2/1] min-h-40 w-full">
-            <Image
-              src={imageUrl}
-              alt=""
-              fill
-              sizes="(min-width: 1152px) 1152px, 100vw"
-              className="object-cover object-center"
-              priority
-            />
+    <>
+      <header className="relative h-[280px] w-full overflow-hidden md:h-[360px]">
+        {imageUrl ? (
+          <Image
+            src={imageUrl}
+            alt=""
+            fill
+            sizes="100vw"
+            className="object-cover object-center"
+            priority
+          />
+        ) : (
+          <div className="absolute inset-0 bg-[#01062c]" />
+        )}
+        <div
+          className="pointer-events-none absolute inset-0 bg-gradient-to-r from-black/80 from-10% via-black/45 via-40% to-transparent to-75%"
+          aria-hidden="true"
+        />
+        <div className="relative flex h-full items-center">
+          <div className="mx-auto w-full max-w-6xl px-4">
+            <h1 className="font-anton text-4xl font-normal uppercase leading-none tracking-wide text-white md:text-6xl">
+              {title}
+            </h1>
+            <p className="mt-3 max-w-md text-base text-white md:text-lg">{tagline}</p>
           </div>
-          <h1 className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent px-4 pb-4 pt-16 text-3xl font-semibold text-white">
-            {title}
-          </h1>
         </div>
-      ) : (
-        <h1 className="flex items-center gap-3 text-3xl font-semibold">
-          <CategoryIcon slug={category} className="size-8 shrink-0 text-primary" />
-          {title}
-        </h1>
-      )}
-      {row.products.length === 0 ? (
-        <p className="rounded-lg border border-border bg-card p-6">{t("empty")}</p>
-      ) : (
-        <ul className="grid gap-4 grid-cols-2 lg:grid-cols-3">
-          {row.products.map((item) => (
-            <li key={item.id}>
-              <ProductCard
-                slug={item.slug}
-                name={item.name}
-                brand={item.brand}
-                imageUrl={item.imageUrl}
-                variants={item.variants.map((variant) => ({
-                  priceCents: variant.priceCents,
-                  stock: variant.stock,
-                }))}
-              />
-            </li>
-          ))}
-        </ul>
-      )}
-    </div>
+      </header>
+      <div className="flex-1 bg-white">
+        <div className="mx-auto grid w-full max-w-6xl gap-6 px-4 py-8">
+          {row.products.length === 0 ? (
+            <p className="rounded-lg border border-border bg-card p-6">{t("empty")}</p>
+          ) : (
+            <ul className="grid grid-cols-2 items-stretch gap-4 lg:grid-cols-3">
+              {row.products.map((item) => (
+                <li key={item.id} className="h-full">
+                  <ProductCard
+                    slug={item.slug}
+                    name={item.name}
+                    brand={item.brand}
+                    imageUrl={item.imageUrl}
+                    variants={item.variants.map((variant) => ({
+                      priceCents: variant.priceCents,
+                      stock: variant.stock,
+                    }))}
+                  />
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+      </div>
+    </>
   );
 }
 
@@ -85,8 +94,10 @@ export default async function CatalogPage({
   return (
     <Suspense
       fallback={
-        <div className="mx-auto max-w-6xl px-4 py-8">
-          <LoadingLabel />
+        <div className="flex-1 bg-white">
+          <div className="mx-auto max-w-6xl px-4 py-8">
+            <LoadingLabel />
+          </div>
         </div>
       }
     >

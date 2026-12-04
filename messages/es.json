@@ -69,6 +69,18 @@
     "cocteles": "Cócteles",
     "otros": "Otros"
   },
+  "CategoryTaglines": {
+    "ron": "Rones dominicanos y del mundo",
+    "cerveza": "Nacionales e importadas",
+    "whisky": "Escocés, bourbon y más",
+    "vodka": "Clásicas y de sabores",
+    "tequila": "Blanco, reposado y añejo",
+    "vino": "Tintos, blancos y rosados",
+    "champan": "Espumantes y champagne",
+    "gin": "Botánicos y clásicos",
+    "cocteles": "Listos para servir",
+    "otros": "Más para llevar"
+  },
   "Catalog": {
     "empty": "Esta categoría todavía no tiene productos.",
     "fromPrice": "Desde {price}",

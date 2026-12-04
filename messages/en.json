@@ -69,6 +69,18 @@
     "cocteles": "Cocktails",
     "otros": "Other"
   },
+  "CategoryTaglines": {
+    "ron": "Dominican rums and more",
+    "cerveza": "Local and imported",
+    "whisky": "Scotch, bourbon, and more",
+    "vodka": "Classic and flavored",
+    "tequila": "Blanco, reposado, and añejo",
+    "vino": "Red, white, and rosé",
+    "champan": "Sparkling wine and champagne",
+    "gin": "Classic and botanical",
+    "cocteles": "Ready to serve",
+    "otros": "More to take home"
+  },
   "Catalog": {
     "empty": "This category does not have products yet.",
     "fromPrice": "From {price}",

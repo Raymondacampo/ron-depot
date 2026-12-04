@@ -41,7 +41,7 @@ export default async function LocaleLayout({
           {t("skip")}
         </a>
         <SiteHeader />
-        <main id="content" className="flex-1">
+        <main id="content" className="flex flex-1 flex-col">
           {children}
         </main>
         <Suspense fallback={<LoadingLabel />}>
