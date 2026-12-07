@@ -26,8 +26,7 @@ async function ProductDetails({ slug }: { slug: string }) {
         <img
           src={product.imageUrl}
           alt={`${product.name} ${product.brand}`}
-          className="mx-auto aspect-[3/4] max-h-[600px] w-full max-w-md object-contain lg:mx-0"
-        />
+          className="mx-auto max-h-72 w-auto max-w-full object-contain lg:mx-0 lg:aspect-[3/4] lg:max-h-[600px] lg:w-full lg:max-w-md"        />
         <div className="space-y-4">
           {/* <Link
             href={`/catalog/${product.category.slug}`}

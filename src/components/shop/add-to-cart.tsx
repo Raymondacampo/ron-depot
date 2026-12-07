@@ -108,7 +108,7 @@ export function AddToCart({
 
   return (
     <form
-      className="grid gap-5 pb-28 md:gap-6 md:pb-0"
+      className="grid gap-5 md:gap-6"
       onSubmit={(event) => {
         event.preventDefault();
         setMessage("");
@@ -187,19 +187,12 @@ export function AddToCart({
           </button>
         </div>
       </div>
-      <div className="hidden md:block">
-        <AddButton disabled={unavailable} label={actionLabel} />
-      </div>
+      <AddButton disabled={unavailable} label={actionLabel} />
       {message ? (
         <p role="status" className="text-sm">
           {message}
         </p>
       ) : null}
-      <div className="fixed inset-x-0 bottom-0 z-30 border-t border-border bg-white px-4 py-3 md:hidden">
-        <div className="mx-auto w-full max-w-6xl">
-          <AddButton disabled={unavailable} label={actionLabel} />
-        </div>
-      </div>
     </form>
   );
 }
