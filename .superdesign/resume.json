@@ -55,13 +55,78 @@
           "currentVersion": 1
         },
         "bdfe8a2d-bf0a-4035-8321-0ca8a2db4d11": {
-          "title": "Ron Depot \u2014 Home",
+          "title": "Ron Depot — Home",
           "visualDirection": "navy stage, contained posters, crossfade, gentle zoom, no arrows",
           "parentDraftId": "8b0428ff-3f87-4661-9a8c-c05211b9a01f",
           "currentVersion": 1
         }
       },
       "updatedAt": "2026-12-04T16:35:54.840131+00:00"
+    },
+    "/products/[slug]": {
+      "targetKind": "existing-ui",
+      "projectId": "b43e784d-56d1-4a25-9db1-bdd104255d46",
+      "baselineDraftId": "1b6f04bc-6bf7-4f75-a608-5a5cf9eadd43",
+      "activeDraftId": "d8483d1d-9464-49e9-80de-f2c9f09afafb",
+      "designSystemPath": ".superdesign/design-system.md",
+      "referenceIds": [
+        "public-brand-logo.jpg",
+        "8bf7d6bb-25d8-47b0-bb91-0beb8fdec37d",
+        "0af3ae5d-298f-43bd-8cf3-b553f726c0ed"
+      ],
+      "brandAssets": {
+        "logo": {
+          "assetKey": "public-brand-logo.jpg",
+          "url": "https://vgbujcuwptvheqijyjbe.supabase.co/storage/v1/object/public/hmac-uploads/projects/b43e784d-56d1-4a25-9db1-bdd104255d46/brand-assets/public-brand-logo.jpg/logo.jpg",
+          "sourcePath": "public/brand/logo.jpg"
+        }
+      },
+      "contextFiles": [
+        ".superdesign/design-system.md",
+        "src/app/globals.css",
+        "src/app/[locale]/layout.tsx",
+        "src/components/layout/site-header.tsx",
+        "src/components/layout/site-footer.tsx",
+        "src/app/[locale]/(shop)/(gated)/products/[slug]/page.tsx",
+        "src/components/shop/add-to-cart.tsx",
+        "src/components/ui/button.tsx",
+        "src/components/ui/badge.tsx",
+        "src/components/ui/label.tsx"
+      ],
+      "fingerprints": {
+        ".superdesign/design-system.md": "d839ba1fa463771d502332edce5fd4dd16675dec07fb1a508ac78e8c5ec6daa9",
+        "src/app/globals.css": "7e472de7d08774a455ea6dc08bc7010735957989caf0c7a0d7b45375e77bb72a",
+        "src/app/[locale]/layout.tsx": "d7ae4322b4c26556943d4756eb5c2a5400bf4c9492ba0605af7d81e5e4d3b25e",
+        "src/components/layout/site-header.tsx": "5a2d51e2cb28d27bcb922be81d6eb8221e699e529a293a54c0e99fcb302fc4dd",
+        "src/components/layout/site-footer.tsx": "01d8bfcc8754e28cb153c996605f5d71bd56c7fcefa6f4cc661d0daa61112257",
+        "src/app/[locale]/(shop)/(gated)/products/[slug]/page.tsx": "9a6985f8e84507d1e2075036e983c826ace4497607162f9a20e1d358fa4df087",
+        "src/components/shop/add-to-cart.tsx": "23745dff9bacb1d97989a0aa08cce4578d6cc06ef9acf680c1ee701e5b140051",
+        "src/components/ui/button.tsx": "ef6391e0e2cfdf6a467517c788d74ccfd4bc460b556f5d348523f23a96ba1f03",
+        "src/components/ui/badge.tsx": "d9fb280e266119c4b62a4c518e63152de27b094c68d3e5f8929d05bfb0c1bc6c",
+        "src/components/ui/label.tsx": "b3b7b21d2877838fc73713df48a47248392de04a3b3fafa8961369f33ab14530"
+      },
+      "components": [
+        {
+          "name": "SiteHeader",
+          "id": "8c5e3b5c-e98b-4447-ad92-909ece2b611d",
+          "sourcePath": "src/components/layout/site-header.tsx",
+          "logoAssetKey": "public-brand-logo.jpg"
+        }
+      ],
+      "drafts": {
+        "1b6f04bc-6bf7-4f75-a608-5a5cf9eadd43": {
+          "title": "Current product — Lager del Puerto",
+          "visualDirection": "pixel-perfect current mobile product page",
+          "currentVersion": 1
+        },
+        "d8483d1d-9464-49e9-80de-f2c9f09afafb": {
+          "title": "Ron Depot - Lager del Puerto Redesign",
+          "visualDirection": "bright white column, price pulled out, black add-to-cart only",
+          "parentDraftId": "1b6f04bc-6bf7-4f75-a608-5a5cf9eadd43",
+          "currentVersion": 1
+        }
+      },
+      "updatedAt": "2026-12-04T21:09:36+00:00"
     }
   }
 }

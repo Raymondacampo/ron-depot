@@ -41,7 +41,6 @@ export async function ProductCard({
           />
         </span>
         <div className="flex flex-1 flex-col px-1 pt-3 pb-4">
-          <p className="text-sm text-muted-foreground">{brand}</p>
           <h2 className="mt-0.5 line-clamp-2 font-anton text-xl font-normal uppercase leading-tight tracking-wide">
             {name}
           </h2>
