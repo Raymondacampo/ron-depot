@@ -145,3 +145,46 @@ html.menu-open body {
     transform: scale(1.06);
   }
 }
+
+@keyframes price-in {
+  from {
+    opacity: 0.4;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes qty-enter {
+  from {
+    transform: translateY(-70%);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes qty-exit {
+  from {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  to {
+    transform: translateY(70%);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .price-in {
+    animation: price-in 180ms ease-out;
+  }
+  .qty-enter {
+    animation: qty-enter 180ms ease-out;
+  }
+  .qty-exit {
+    animation: qty-exit 180ms ease-out forwards;
+  }
+}

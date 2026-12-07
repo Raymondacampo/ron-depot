@@ -90,17 +90,20 @@
     "size": "Size",
     "price": "Price",
     "quantity": "Quantity",
+    "decrease": "Decrease quantity",
+    "increase": "Increase quantity",
     "add": "Add to cart",
     "unavailable": "Unavailable",
-    "available": "Available",
     "remaining": "{count} left",
-    "added": "Added to your cart."
+    "added": "Added to your cart.",
+    "payOnPickup": "You pay when you pick it up."
   },
   "Cart": {
     "title": "Your cart",
     "empty": "Your cart is empty.",
     "continue": "Keep browsing",
     "remove": "Remove",
+    "items": "{count, plural, one {# item} other {# items}}",
     "subtotal": "Subtotal",
     "checkout": "Order for pickup",
     "lineTotal": "Line total",

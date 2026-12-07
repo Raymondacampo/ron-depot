@@ -90,17 +90,20 @@
     "size": "Tamaño",
     "price": "Precio",
     "quantity": "Cantidad",
+    "decrease": "Bajar cantidad",
+    "increase": "Subir cantidad",
     "add": "Agregar al carrito",
     "unavailable": "No disponible",
-    "available": "Disponible",
     "remaining": "Quedan {count}",
-    "added": "Listo, ya está en tu carrito."
+    "added": "Listo, ya está en tu carrito.",
+    "payOnPickup": "Lo pagas al recogerlo."
   },
   "Cart": {
     "title": "Tu carrito",
     "empty": "Tu carrito está vacío.",
     "continue": "Seguir viendo",
     "remove": "Quitar",
+    "items": "{count, plural, one {# artículo} other {# artículos}}",
     "subtotal": "Subtotal",
     "checkout": "Pedir para recoger",
     "lineTotal": "Total de la línea",
