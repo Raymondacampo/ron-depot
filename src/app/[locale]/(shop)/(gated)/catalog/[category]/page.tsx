@@ -60,7 +60,7 @@ async function CatalogResults({ category }: { category: string }) {
           {row.products.length === 0 ? (
             <p className="rounded-lg border border-border bg-card p-6">{t("empty")}</p>
           ) : (
-            <ul className="grid grid-cols-2 items-stretch gap-4 lg:grid-cols-3">
+            <ul className="grid grid-cols-2 items-stretch gap-4 lg:grid-cols-3 xl:grid-cols-4">
               {row.products.map((item) => (
                 <li key={item.id} className="h-full">
                   <ProductCard
