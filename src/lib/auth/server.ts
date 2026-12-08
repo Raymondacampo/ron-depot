@@ -8,10 +8,20 @@ import { db } from "@/lib/db/client";
 import { authSchema } from "@/lib/db/schema";
 import { sendPasswordReset } from "@/lib/email";
 
+function appBaseUrl() {
+  if (process.env.VERCEL_URL) {
+    return `https://${process.env.VERCEL_URL}`;
+  }
+
+  return process.env.BETTER_AUTH_URL || "http://localhost:3000";
+}
+
+const baseURL = appBaseUrl();
+
 export const auth = betterAuth({
   secret: process.env.BETTER_AUTH_SECRET,
-  baseURL: process.env.BETTER_AUTH_URL,
-  trustedOrigins: [process.env.BETTER_AUTH_URL || "http://localhost:3000"],
+  baseURL,
+  trustedOrigins: [baseURL],
   database: drizzleAdapter(db, {
     provider: "pg",
     schema: authSchema,
