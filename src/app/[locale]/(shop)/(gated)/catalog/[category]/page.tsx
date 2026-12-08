@@ -5,7 +5,7 @@ import { Suspense } from "react";
 
 import { ProductCard } from "@/components/shop/product-card";
 import { LoadingLabel } from "@/components/shop/loading-label";
-import { getCategoryImageUrl, isCategorySlug } from "@/lib/catalog";
+import { getCategoryBannerUrl, isCategorySlug } from "@/lib/catalog";
 import { getCategoryWithProducts } from "@/server/catalog";
 
 export const instant = false;
@@ -23,7 +23,7 @@ async function CatalogResults({ category }: { category: string }) {
     notFound();
   }
 
-  const imageUrl = getCategoryImageUrl(category);
+  const imageUrl = getCategoryBannerUrl(category);
   const title = labels(category);
   const tagline = taglines(category);
 
@@ -42,8 +42,9 @@ async function CatalogResults({ category }: { category: string }) {
         ) : (
           <div className="absolute inset-0 bg-[#01062c]" />
         )}
+        <div className="pointer-events-none absolute inset-0 bg-black/30" aria-hidden="true" />
         <div
-          className="pointer-events-none absolute inset-0 bg-gradient-to-r from-black/80 from-10% via-black/45 via-40% to-transparent to-75%"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-r from-black/80 from-10% via-black/50 via-40% to-black/40"
           aria-hidden="true"
         />
         <div className="relative flex h-full items-center">
@@ -51,7 +52,9 @@ async function CatalogResults({ category }: { category: string }) {
             <h1 className="font-anton text-4xl font-normal uppercase leading-none tracking-wide text-white md:text-6xl">
               {title}
             </h1>
-            <p className="mt-3 max-w-md text-base text-white md:text-lg">{tagline}</p>
+            <p className="mt-2 -ml-4 inline-block max-w-[calc(100%+1rem)] bg-brand py-1 pl-4 pr-2.5 font-anton text-2xl font-normal uppercase leading-none tracking-wide text-white md:ml-0 md:max-w-full md:px-3 md:py-1.5 md:text-5xl">
+              {tagline}
+            </p>
           </div>
         </div>
       </header>

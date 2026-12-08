@@ -56,3 +56,7 @@ export function getCategoryImageUrl(slug: CategorySlug): string | undefined {
   }
   return category.imageUrl;
 }
+
+export function getCategoryBannerUrl(slug: CategorySlug): string {
+  return `/categories/${slug}-banner.jpg`;
+}
