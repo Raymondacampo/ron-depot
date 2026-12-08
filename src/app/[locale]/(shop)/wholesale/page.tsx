@@ -22,7 +22,9 @@ export default async function WholesalePage({ params }: { params: Promise<{ loca
       <div className="grid gap-4 md:grid-cols-2">
         {STORES.map((store) => (
           <article key={store.slug} className="rounded-lg border border-brand/40 bg-card p-4">
-            <h2 className="text-xl font-semibold">{store.address}</h2>
+            <h2 className="font-anton text-2xl font-normal uppercase leading-tight tracking-wide text-foreground">
+              {store.address}
+            </h2>
             <p>{store.city}</p>
             <div className="mt-4">
               <StoreMap name={store.name} latitude={store.latitude} longitude={store.longitude} />

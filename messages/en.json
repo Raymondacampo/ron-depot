@@ -82,6 +82,7 @@
     "otros": "More to take home"
   },
   "Catalog": {
+    "nav": "Categories",
     "empty": "This category does not have products yet.",
     "fromPrice": "From {price}",
     "unavailable": "Some sizes are unavailable"

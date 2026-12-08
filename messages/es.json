@@ -82,6 +82,7 @@
     "otros": "Más para llevar"
   },
   "Catalog": {
+    "nav": "Categorías",
     "empty": "Esta categoría todavía no tiene productos.",
     "fromPrice": "Desde {price}",
     "unavailable": "Hay tamaños no disponibles"

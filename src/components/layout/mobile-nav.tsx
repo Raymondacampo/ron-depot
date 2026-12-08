@@ -8,7 +8,8 @@ import { cn } from "cn";
 import { CartLink } from "@/components/layout/cart-link";
 import { LocaleSwitcher } from "@/components/layout/locale-switcher";
 import { MenuLink } from "@/components/layout/menu-link";
-import { usePathname } from "@/lib/i18n/navigation";
+import { CATEGORIES } from "@/lib/catalog";
+import { Link, usePathname } from "@/lib/i18n/navigation";
 
 const FOCUSABLE =
   'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
@@ -219,18 +220,53 @@ export function MobileNav({ account }: { account: React.ReactNode }) {
           </h2>
           <div className="mx-auto flex w-full max-w-6xl flex-col gap-1 px-3 py-6 pb-[max(1.5rem,env(safe-area-inset-bottom))]">
             <MotionRow open={open} index={1}>
-              <MenuLink href="/location">{t("location")}</MenuLink>
+              <CatalogMenu />
             </MotionRow>
             <MotionRow open={open} index={2}>
-              <MenuLink href="/wholesale">{t("wholesale")}</MenuLink>
+              <MenuLink href="/location">{t("location")}</MenuLink>
             </MotionRow>
             <MotionRow open={open} index={3}>
+              <MenuLink href="/wholesale">{t("wholesale")}</MenuLink>
+            </MotionRow>
+            <MotionRow open={open} index={4}>
               <LocaleSwitcher variant="panel" />
             </MotionRow>
           </div>
         </div>
       ) : null}
     </div>
+  );
+}
+
+const categoryLinkClassName =
+  "relative inline-flex whitespace-nowrap pb-1.5 font-anton text-3xl font-normal uppercase leading-none tracking-wide text-foreground transition-colors duration-150 hover:text-brand focus-visible:text-brand focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring motion-reduce:transition-none aria-[current=page]:text-brand after:absolute after:inset-x-0 after:bottom-0 after:h-[3px] after:bg-brand after:opacity-0 aria-[current=page]:after:opacity-100";
+
+function CatalogMenu() {
+  const labels = useTranslations("Categories");
+  const t = useTranslations("Catalog");
+  const pathname = usePathname();
+
+  return (
+    <nav aria-label={t("nav")} className="mb-4 border-b border-border pb-6">
+      <ul className="flex flex-col items-start gap-5 px-4">
+        {CATEGORIES.map((category) => {
+          const href = `/catalog/${category.slug}` as const;
+          const isCurrent = pathname === href;
+
+          return (
+            <li key={category.slug}>
+              <Link
+                href={href}
+                aria-current={isCurrent ? "page" : undefined}
+                className={categoryLinkClassName}
+              >
+                {labels(category.slug)}
+              </Link>
+            </li>
+          );
+        })}
+      </ul>
+    </nav>
   );
 }
 

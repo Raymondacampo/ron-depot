@@ -3,6 +3,7 @@ import Image from "next/image";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 
+import { CatalogNav } from "@/components/shop/catalog-nav";
 import { ProductCard } from "@/components/shop/product-card";
 import { LoadingLabel } from "@/components/shop/loading-label";
 import { getCategoryBannerUrl, isCategorySlug } from "@/lib/catalog";
@@ -49,7 +50,7 @@ async function CatalogResults({ category }: { category: string }) {
         />
         <div className="relative flex h-full items-center">
           <div className="mx-auto w-full max-w-6xl px-4">
-            <h1 className="font-anton text-4xl font-normal uppercase leading-none tracking-wide text-white md:text-6xl">
+            <h1 className="font-anton text-5xl font-normal uppercase leading-none tracking-wide text-white md:text-7xl">
               {title}
             </h1>
             <p className="mt-2 -ml-4 inline-block max-w-[calc(100%+1rem)] bg-brand py-1 pl-4 pr-2.5 font-anton text-2xl font-normal uppercase leading-none tracking-wide text-white md:ml-0 md:max-w-full md:px-3 md:py-1.5 md:text-5xl">
@@ -59,7 +60,8 @@ async function CatalogResults({ category }: { category: string }) {
         </div>
       </header>
       <div className="flex-1 bg-white">
-        <div className="mx-auto grid w-full max-w-6xl gap-6 px-4 py-8">
+        <CatalogNav current={category} />
+        <div className="mx-auto grid w-full max-w-6xl gap-6 px-4 py-8 md:pt-12">
           {row.products.length === 0 ? (
             <p className="rounded-lg border border-border bg-card p-6">{t("empty")}</p>
           ) : (

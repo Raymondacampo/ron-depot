@@ -20,9 +20,11 @@ export default async function LocationPage({ params }: { params: Promise<{ local
       <div className="grid gap-4 md:grid-cols-2">
         {STORES.map((store) => (
           <article key={store.slug} className="rounded-lg border border-border bg-card p-4">
-            <h2 className="text-xl font-semibold">{store.name}</h2>
-            <p className="mt-2">{store.address}</p>
-            <p>{store.city}</p>
+            <p className="text-sm text-muted-foreground">{store.name}</p>
+            <h2 className="mt-1 font-anton text-2xl font-normal uppercase leading-tight tracking-wide text-foreground">
+              {store.address}
+            </h2>
+            <p className="mt-2">{store.city}</p>
             <div className="mt-4">
               <StoreMap name={store.name} latitude={store.latitude} longitude={store.longitude} />
             </div>

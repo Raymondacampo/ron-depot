@@ -100,7 +100,7 @@ export function CartView() {
                 <div className="size-24 lg:row-span-2 lg:size-32" />
               )}
               <div className="min-w-0">
-                <p className="font-anton text-2xl font-normal uppercase leading-tight tracking-wide">
+                <p className="font-semibold leading-snug">
                   {row?.productName ?? line.variantId}
                 </p>
                 <p className="text-sm text-muted-foreground">{row?.sizeLabel}</p>

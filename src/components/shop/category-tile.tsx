@@ -23,7 +23,7 @@ export function CategoryTile({ slug, label }: { slug: CategorySlug; label: strin
           />
         </span>
         <span className="hidden h-2 shrink-0 md:block" aria-hidden="true" />
-        <span className="absolute inset-x-0 bottom-0 z-10 bg-gradient-to-t from-white via-white/100 to-transparent px-3 pb-2 md:pb-3 pt-16 text-center font-anton text-3xl tracking-wider uppercase">
+        <span className="absolute inset-x-0 bottom-0 z-10 bg-gradient-to-t from-white via-white/100 to-transparent px-3 pb-2 md:pb-3 pt-14 text-center font-anton text-2xl md:text-3xl tracking-wider uppercase">
           {label}
         </span>
       </Link>
