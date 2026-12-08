@@ -168,7 +168,8 @@ export function MobileNav({ account }: { account: React.ReactNode }) {
 
   return (
     <div className="flex shrink-0 items-center gap-1 md:hidden">
-      <CartLink className="px-2" />
+      <CartLink />
+      {account}
       <button
         ref={toggleRef}
         type="button"
@@ -224,9 +225,6 @@ export function MobileNav({ account }: { account: React.ReactNode }) {
               <MenuLink href="/wholesale">{t("wholesale")}</MenuLink>
             </MotionRow>
             <MotionRow open={open} index={3}>
-              {account}
-            </MotionRow>
-            <MotionRow open={open} index={4}>
               <LocaleSwitcher variant="panel" />
             </MotionRow>
           </div>

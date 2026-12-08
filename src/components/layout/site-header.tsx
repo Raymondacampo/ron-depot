@@ -12,7 +12,7 @@ export async function SiteHeader() {
   const t = await getTranslations("Nav");
 
   return (
-    <header data-site-header className="top-0 z-40 border-b border-white/10 bg-[#01062c] text-white">
+    <header data-site-header className="relative top-0 z-40 border-b border-white/10 bg-[#01062c] text-white">
       <div className="mx-auto flex w-full max-w-6xl flex-nowrap items-center gap-x-2 px-4 py-2.5 sm:gap-x-3 md:flex-wrap md:gap-y-1">
         <Link
           href="/"
@@ -27,7 +27,7 @@ export async function SiteHeader() {
             className="h-10 w-auto max-w-[min(100%,11.5rem)] sm:h-14 sm:max-w-none"
           />
         </Link>
-        <nav className="hidden items-center gap-1 md:flex md:flex-wrap" aria-label={t("home")}>
+        <nav className="hidden items-center gap-1 md:flex" aria-label={t("home")}>
           <Link href="/location" className={headerItemClass}>
             {t("location")}
           </Link>
@@ -35,15 +35,17 @@ export async function SiteHeader() {
             {t("wholesale")}
           </Link>
           <CartLink />
-          <Suspense fallback={<span className="inline-flex h-11 items-center px-3 text-sm text-white">{t("account")}</span>}>
+          <Suspense fallback={<span className="inline-flex size-11" aria-hidden="true" />}>
             <AccountMenu />
           </Suspense>
-          <LocaleSwitcher />
         </nav>
+        <div className="ml-4 hidden md:flex">
+          <LocaleSwitcher />
+        </div>
         <MobileNav
           account={
-            <Suspense fallback={<span className="flex min-h-14 items-center px-4 text-2xl font-medium">{t("account")}</span>}>
-              <AccountMenu variant="panel" />
+            <Suspense fallback={<span className="inline-flex size-11" aria-hidden="true" />}>
+              <AccountMenu />
             </Suspense>
           }
         />
