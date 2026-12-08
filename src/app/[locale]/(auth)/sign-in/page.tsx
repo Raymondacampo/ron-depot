@@ -1,8 +1,11 @@
+import { cn } from "cn";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Suspense } from "react";
 
 import { SignInForm } from "@/components/shop/auth-forms";
 import { LoadingLabel } from "@/components/shop/loading-label";
+import { PageFrame } from "@/components/shop/page-frame";
+import { pageTitleClass } from "@/components/shop/shop-styles";
 import { safeInternalPath } from "@/lib/paths";
 
 export const instant = false;
@@ -10,10 +13,10 @@ export const instant = false;
 async function SignIn({ nextPath }: { nextPath: string }) {
   const t = await getTranslations("Auth");
   return (
-    <div className="mx-auto w-full max-w-md px-4 py-10">
-      <h1 className="mb-6 text-3xl font-semibold">{t("signInTitle")}</h1>
+    <PageFrame width="form">
+      <h1 className={cn(pageTitleClass, "mb-6")}>{t("signInTitle")}</h1>
       <SignInForm nextPath={nextPath} />
-    </div>
+    </PageFrame>
   );
 }
 
@@ -29,7 +32,7 @@ export default async function SignInPage({
   setRequestLocale(locale);
 
   return (
-    <Suspense fallback={<div className="mx-auto max-w-md px-4 py-10"><LoadingLabel /></div>}>
+    <Suspense fallback={<PageFrame width="form"><LoadingLabel /></PageFrame>}>
       <SignIn nextPath={safeInternalPath(query.next, "/account/orders")} />
     </Suspense>
   );

@@ -1,5 +1,7 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
 
+import { PageFrame } from "@/components/shop/page-frame";
+import { introClass, pageTitleClass } from "@/components/shop/shop-styles";
 import { Button } from "@/components/ui/button";
 import { clearAgeAction } from "@/server/actions";
 
@@ -15,14 +17,16 @@ export default async function AgeRestrictedPage({
   const t = await getTranslations("Age");
 
   return (
-    <div className="mx-auto w-full max-w-2xl px-4 py-16">
-      <h1 className="text-3xl font-semibold">{t("blockedTitle")}</h1>
-      <p className="mt-3 text-muted-foreground">{t("blockedBody")}</p>
-      <form action={clearAgeAction} className="mt-6">
-        <Button type="submit" variant="outline">
-          {t("changeAnswer")}
-        </Button>
-      </form>
-    </div>
+    <PageFrame>
+      <div className={introClass}>
+        <h1 className={pageTitleClass}>{t("blockedTitle")}</h1>
+        <p className="text-muted-foreground">{t("blockedBody")}</p>
+        <form action={clearAgeAction}>
+          <Button type="submit" variant="outline">
+            {t("changeAnswer")}
+          </Button>
+        </form>
+      </div>
+    </PageFrame>
   );
 }

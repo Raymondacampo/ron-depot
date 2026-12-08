@@ -5,6 +5,8 @@ import { ShoppingCart } from "lucide-react";
 import { useTranslations } from "next-intl";
 
 import { useCart } from "@/components/shop/cart-provider";
+import { quantityDecreaseClass, quantityGroupClass, quantityIncreaseClass } from "@/components/shop/shop-styles";
+import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { formatDop } from "@/lib/money";
 
@@ -63,22 +65,10 @@ function PriceFigure({ amount, variantId }: { amount: string; variantId: string 
 
 function AddButton({ disabled, label }: { disabled: boolean; label: string }) {
   return (
-    <div
-      className={
-        disabled
-          ? "opacity-50 [filter:drop-shadow(0_10px_16px_rgba(4,32,133,0.28))]"
-          : "transition-[transform,filter] duration-200 ease-out [filter:drop-shadow(0_10px_16px_rgba(4,32,133,0.28))] hover:scale-105 hover:[filter:drop-shadow(0_16px_24px_rgba(4,32,133,0.55))] motion-reduce:transition-none motion-reduce:hover:scale-100"
-      }
-    >
-      <button
-        type="submit"
-        disabled={disabled}
-        className="inline-flex rounded-full h-14 w-full cursor-pointer items-center justify-center gap-3 bg-primary px-10 font-medium text-primary-foreground transition-colors duration-600 hover:bg-[#021456] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring disabled:cursor-not-allowed motion-reduce:transition-none"
-      >
-        <ShoppingCart aria-hidden="true" className="size-5" />
-        {label}
-      </button>
-    </div>
+    <Button type="submit" variant="commit" disabled={disabled}>
+      <ShoppingCart aria-hidden="true" className="size-5" />
+      {label}
+    </Button>
   );
 }
 
@@ -160,15 +150,10 @@ export function AddToCart({
       </fieldset>
       <div className="grid gap-2">
         <Label htmlFor="quantity">{t("quantity")}</Label>
-        <div
-          id="quantity"
-          className="inline-flex h-11 w-fit items-center rounded-lg border border-input bg-card"
-          role="group"
-          aria-label={t("quantity")}
-        >
+        <div id="quantity" className={quantityGroupClass} role="group" aria-label={t("quantity")}>
           <button
             type="button"
-            className="inline-flex size-11 cursor-pointer items-center justify-center rounded-l-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:cursor-not-allowed disabled:text-muted-foreground"
+            className={quantityDecreaseClass}
             onClick={() => setQuantity((current) => Math.max(1, current - 1))}
             disabled={!canDecrease || unavailable}
             aria-label={t("decrease")}
@@ -178,7 +163,7 @@ export function AddToCart({
           <SlidingQuantity value={quantity} />
           <button
             type="button"
-            className="inline-flex size-11 cursor-pointer items-center justify-center rounded-r-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:cursor-not-allowed disabled:text-muted-foreground"
+            className={quantityIncreaseClass}
             onClick={() => setQuantity((current) => Math.min(max, current + 1))}
             disabled={!canIncrease}
             aria-label={t("increase")}

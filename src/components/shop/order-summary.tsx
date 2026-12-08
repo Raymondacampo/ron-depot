@@ -1,6 +1,8 @@
+import { cn } from "cn";
 import { getTranslations } from "next-intl/server";
 
 import { HoursList } from "@/components/shop/hours-list";
+import { displayLabelClass, pageTitleClass, panelClass } from "@/components/shop/shop-styles";
 import { formatOrderDate, shortOrderId } from "@/lib/format";
 import { formatDop } from "@/lib/money";
 
@@ -38,7 +40,7 @@ export async function OrderSummary({
   return (
     <article className="grid gap-6">
       <header className="space-y-2">
-        <h1 className="text-3xl font-semibold">{heading ?? t("number")}</h1>
+        <h1 className={pageTitleClass}>{heading ?? t("number")}</h1>
         <p className="font-mono text-sm">{shortOrderId(order.id)}</p>
         <p>
           <span className="font-medium">{t("status")}:</span> {t(order.status)}
@@ -50,7 +52,7 @@ export async function OrderSummary({
       {order.status === "cancelled" ? (
         <p className="rounded-md border border-border bg-card px-3 py-2 text-sm">{t("cancelledNote")}</p>
       ) : null}
-      <ul className="divide-y divide-border rounded-lg border border-border bg-card">
+      <ul className={cn(panelClass, "divide-y divide-border")}>
         {order.lines.map((line) => (
           <li key={line.id} className="flex flex-wrap items-center justify-between gap-2 px-4 py-3">
             <div>
@@ -68,10 +70,10 @@ export async function OrderSummary({
       <p className="text-lg font-semibold">
         {t("total")}: {formatDop(order.subtotalCents)}
       </p>
-      <section className="rounded-lg border border-border bg-card p-4">
+      <section className={cn(panelClass, "p-4")}>
         <h2 className="font-semibold">{t("store")}</h2>
         <p className="mt-2">{order.store.name}</p>
-        <p>{order.store.address}</p>
+        <p className={cn(displayLabelClass, "text-xl")}>{order.store.address}</p>
         <p>{order.store.city}</p>
         <p className="mt-2 text-sm">
           {t("phone")}: {order.phone}

@@ -4,6 +4,7 @@ import { Suspense } from "react";
 
 import { ClearCart } from "@/components/shop/clear-cart";
 import { LoadingLabel } from "@/components/shop/loading-label";
+import { PageFrame } from "@/components/shop/page-frame";
 import { OrderSummary } from "@/components/shop/order-summary";
 import { getCurrentSession } from "@/lib/auth/session";
 import { redirectTo } from "@/lib/redirect";
@@ -32,11 +33,11 @@ async function Confirmation({
   }
 
   return (
-    <div className="mx-auto w-full max-w-3xl px-4 py-8">
+    <PageFrame>
       {placed ? <ClearCart /> : null}
       <p className="mb-4 text-muted-foreground">{t("confirmationBody")}</p>
       <OrderSummary order={order} locale={locale} heading={t("confirmationTitle")} />
-    </div>
+    </PageFrame>
   );
 }
 
@@ -54,9 +55,9 @@ export default async function ConfirmationPage({
   return (
     <Suspense
       fallback={
-        <div className="mx-auto max-w-3xl px-4 py-8">
+        <PageFrame>
           <LoadingLabel />
-        </div>
+        </PageFrame>
       }
     >
       <Confirmation id={id} locale={locale} placed={placed === "1"} />

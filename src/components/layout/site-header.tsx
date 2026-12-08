@@ -12,7 +12,7 @@ export async function SiteHeader() {
   const t = await getTranslations("Nav");
 
   return (
-    <header data-site-header className="relative top-0 z-40 border-b border-white/10 bg-[#01062c] text-white">
+    <header data-site-header className="relative top-0 z-40 border-b border-white/10 bg-stage text-white">
       <div className="mx-auto flex w-full max-w-6xl flex-nowrap items-center gap-x-2 px-4 py-2.5 sm:gap-x-3 md:flex-wrap md:gap-y-1">
         <Link
           href="/"

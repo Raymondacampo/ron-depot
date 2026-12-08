@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 
 import { LoadingLabel } from "@/components/shop/loading-label";
+import { PageFrame } from "@/components/shop/page-frame";
 import { OrderSummary } from "@/components/shop/order-summary";
 import { getCurrentSession } from "@/lib/auth/session";
 import { redirectTo } from "@/lib/redirect";
@@ -21,9 +22,9 @@ async function Detail({ id, locale }: { id: string; locale: string }) {
   }
 
   return (
-    <div className="mx-auto w-full max-w-3xl px-4 py-8">
+    <PageFrame>
       <OrderSummary order={order} locale={locale} />
-    </div>
+    </PageFrame>
   );
 }
 
@@ -36,7 +37,7 @@ export default async function AccountOrderPage({
   setRequestLocale(locale);
 
   return (
-    <Suspense fallback={<div className="mx-auto max-w-3xl px-4 py-8"><LoadingLabel /></div>}>
+    <Suspense fallback={<PageFrame><LoadingLabel /></PageFrame>}>
       <Detail id={id} locale={locale} />
     </Suspense>
   );

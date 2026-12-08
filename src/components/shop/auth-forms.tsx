@@ -3,6 +3,7 @@
 import { useActionState } from "react";
 import { useTranslations } from "next-intl";
 
+import { textLinkPrimaryClass } from "@/components/shop/shop-styles";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -44,10 +45,10 @@ export function SignInForm({ nextPath }: { nextPath: string }) {
         <Label htmlFor="password">{t("password")}</Label>
         <Input id="password" name="password" type="password" autoComplete="current-password" required />
       </div>
-      <Button type="submit" disabled={pending}>
+      <Button type="submit" variant="commit" disabled={pending}>
         {t("submitSignIn")}
       </Button>
-      <Link href="/forgot-password" className="inline-flex h-11 items-center text-sm font-medium text-primary">
+      <Link href="/forgot-password" className={textLinkPrimaryClass}>
         {t("forgot")}
       </Link>
       <p className="text-sm">
@@ -84,7 +85,7 @@ export function SignUpForm({ nextPath }: { nextPath: string }) {
         <p id="password-hint" className="text-sm text-muted-foreground">{t("passwordHint")}</p>
         {state.fieldErrors?.password ? <p className="text-sm">{state.fieldErrors.password[0]}</p> : null}
       </div>
-      <Button type="submit" disabled={pending}>
+      <Button type="submit" variant="commit" disabled={pending}>
         {t("submitSignUp")}
       </Button>
       <p className="text-sm">
@@ -109,7 +110,7 @@ export function ForgotPasswordForm() {
         <Input id="email" name="email" type="email" autoComplete="email" required />
         {state.fieldErrors?.email ? <p className="text-sm">{state.fieldErrors.email[0]}</p> : null}
       </div>
-      <Button type="submit" disabled={pending}>
+      <Button type="submit" variant="commit" disabled={pending}>
         {t("submitForgot")}
       </Button>
     </form>
@@ -129,11 +130,11 @@ export function ResetPasswordForm({ token }: { token: string }) {
         <Input id="password" name="password" type="password" autoComplete="new-password" minLength={8} required />
         {state.fieldErrors?.password ? <p className="text-sm">{state.fieldErrors.password[0]}</p> : null}
       </div>
-      <Button type="submit" disabled={pending}>
+      <Button type="submit" variant="commit" disabled={pending}>
         {t("submitReset")}
       </Button>
       {state.ok ? (
-        <Link href="/sign-in" className="inline-flex h-11 items-center font-medium text-primary">
+        <Link href="/sign-in" className={textLinkPrimaryClass}>
           {t("submitSignIn")}
         </Link>
       ) : null}

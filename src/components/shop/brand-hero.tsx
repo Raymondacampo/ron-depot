@@ -77,7 +77,7 @@ export function HeroSlider() {
     <section
       aria-roledescription="carousel"
       aria-label={t("slidesLabel")}
-      className="relative bg-[#01062c] text-white"
+      className="relative bg-stage text-white"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       onFocus={() => setPaused(true)}

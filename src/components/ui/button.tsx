@@ -17,6 +17,9 @@ const buttonVariants = cva(
         destructive:
           "bg-destructive/10 text-destructive hover:bg-destructive/20 focus-visible:border-destructive/40 focus-visible:ring-destructive/20 dark:bg-destructive/20 dark:hover:bg-destructive/30 dark:focus-visible:ring-destructive/40",
         link: "text-primary underline-offset-4 hover:underline",
+        commit:
+          "bg-primary text-primary-foreground hover:bg-primary-hover [filter:drop-shadow(0_10px_16px_rgba(4,32,133,0.28))] hover:[filter:drop-shadow(0_16px_24px_rgba(4,32,133,0.55))]",
+        quiet: "bg-card text-muted-foreground hover:text-foreground",
       },
       size: {
         default:
@@ -36,6 +39,13 @@ const buttonVariants = cva(
       variant: "default",
       size: "default",
     },
+    compoundVariants: [
+      {
+        variant: ["commit", "quiet"],
+        className:
+          "h-14 w-full cursor-pointer gap-3 rounded-full px-10 text-base duration-200 ease-out hover:scale-105 focus-visible:ring-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-solid focus-visible:outline-ring motion-reduce:transition-none motion-reduce:hover:scale-100",
+      },
+    ],
   }
 )
 

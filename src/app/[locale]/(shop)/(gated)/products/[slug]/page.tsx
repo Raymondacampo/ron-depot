@@ -4,7 +4,8 @@ import { Suspense } from "react";
 
 import { AddToCart } from "@/components/shop/add-to-cart";
 import { LoadingLabel } from "@/components/shop/loading-label";
-import { Link } from "@/lib/i18n/navigation";
+import { PageFrame } from "@/components/shop/page-frame";
+import { displayProductClass } from "@/components/shop/shop-styles";
 import { getProductBySlug } from "@/server/catalog";
 
 export const instant = false;
@@ -21,8 +22,7 @@ async function ProductDetails({ slug }: { slug: string }) {
   const categoryLabel = categoryT(product.category.slug as Parameters<typeof categoryT>[0]);
 
   return (
-    <div className="flex-1 bg-white">
-      <div className="mx-auto grid w-full max-w-6xl gap-8 px-4 py-8 md:py-10 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:items-start lg:gap-12">
+    <PageFrame canvas className="gap-8 md:py-10 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:items-start lg:gap-12">
         <img
           src={product.imageUrl}
           alt={`${product.name} ${product.brand}`}
@@ -35,9 +35,7 @@ async function ProductDetails({ slug }: { slug: string }) {
             {categoryLabel}
           </Link> */}
           <p className="text-sm text-muted-foreground">{product.brand}</p>
-          <h1 className="font-anton text-4xl font-normal uppercase leading-none tracking-wide text-foreground md:text-5xl">
-            {product.name}
-          </h1>
+          <h1 className={displayProductClass}>{product.name}</h1>
           <AddToCart
             description={description}
             variants={product.variants.map((variant) => ({
@@ -48,8 +46,7 @@ async function ProductDetails({ slug }: { slug: string }) {
             }))}
           />
         </div>
-      </div>
-    </div>
+    </PageFrame>
   );
 }
 
@@ -64,9 +61,9 @@ export default async function ProductPage({
   return (
     <Suspense
       fallback={
-        <div className="mx-auto max-w-6xl px-4 py-8">
+        <PageFrame canvas>
           <LoadingLabel />
-        </div>
+        </PageFrame>
       }
     >
       <ProductDetails slug={slug} />

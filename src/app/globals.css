@@ -11,6 +11,8 @@
   --font-mono: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
   --font-anton: var(--font-anton-family), Impact, sans-serif;
   --color-brand: var(--brand);
+  --color-stage: var(--stage);
+  --color-primary-hover: var(--primary-hover);
   --font-heading: var(--font-sans);
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
@@ -59,6 +61,8 @@
   --popover-foreground: #12141a;
   --primary: #042085;
   --primary-foreground: #ffffff;
+  --primary-hover: #021456;
+  --stage: #01062c;
   --secondary: #e7eaf6;
   --secondary-foreground: #12141a;
   --muted: #eef0f4;

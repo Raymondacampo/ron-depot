@@ -1,10 +1,12 @@
 "use client";
 
 import { useActionState, useEffect, useState } from "react";
+import { cn } from "cn";
 import { useTranslations } from "next-intl";
 
 import { useCart } from "@/components/shop/cart-provider";
 import { HoursList } from "@/components/shop/hours-list";
+import { displayLabelClass, panelClass } from "@/components/shop/shop-styles";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -52,12 +54,12 @@ export function CheckoutForm({ stores }: { stores: StoreOption[] }) {
   }, 0);
 
   if (cart.ready && lines.length === 0) {
-    return <p className="rounded-lg border border-border bg-card p-6">{t("empty")}</p>;
+    return <p className={cn(panelClass, "p-6")}>{t("empty")}</p>;
   }
 
   return (
     <form action={action} className="grid gap-6 lg:grid-cols-[1.2fr_0.8fr]">
-      <div className="grid gap-4 rounded-lg border border-border bg-card p-4">
+      <div className={cn(panelClass, "grid gap-4 p-4")}>
         <input type="hidden" name="lines" value={JSON.stringify(lines)} />
         {state.error ? (
           <p role="alert" className="rounded-md border border-brand px-3 py-2 text-sm">
@@ -98,16 +100,16 @@ export function CheckoutForm({ stores }: { stores: StoreOption[] }) {
             {t("noteHint")}
           </p>
         </div>
-        <Button type="submit" disabled={pending || lines.length === 0}>
+        <Button type="submit" variant="commit" disabled={pending || lines.length === 0}>
           {pending ? "…" : t("place")}
         </Button>
       </div>
-      <aside className="rounded-lg border border-border bg-card p-4">
+      <aside className={cn(panelClass, "p-4")}>
         <p className="text-lg font-semibold">{formatDop(subtotal)}</p>
         {selected ? (
           <div className="mt-4 space-y-1 text-sm">
             <p className="font-medium">{selected.name}</p>
-            <p>{selected.address}</p>
+            <p className={cn(displayLabelClass, "text-xl")}>{selected.address}</p>
             <p>{selected.city}</p>
           </div>
         ) : null}

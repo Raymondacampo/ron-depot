@@ -1,6 +1,8 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
 
 import { CartView } from "@/components/shop/cart-view";
+import { PageFrame } from "@/components/shop/page-frame";
+import { pageTitleClass } from "@/components/shop/shop-styles";
 
 export const instant = false;
 
@@ -10,9 +12,9 @@ export default async function CartPage({ params }: { params: Promise<{ locale: s
   const t = await getTranslations("Cart");
 
   return (
-    <div className="mx-auto grid w-full max-w-6xl gap-6 px-4 py-8">
-      <h1 className="text-3xl font-semibold">{t("title")}</h1>
+    <PageFrame canvas>
+      <h1 className={pageTitleClass}>{t("title")}</h1>
       <CartView />
-    </div>
+    </PageFrame>
   );
 }

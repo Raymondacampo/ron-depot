@@ -3,6 +3,8 @@ import { Suspense } from "react";
 
 import { CheckoutForm } from "@/components/shop/checkout-form";
 import { LoadingLabel } from "@/components/shop/loading-label";
+import { PageFrame } from "@/components/shop/page-frame";
+import { introClass, pageTitleClass } from "@/components/shop/shop-styles";
 import { getCurrentSession } from "@/lib/auth/session";
 import { redirectTo } from "@/lib/redirect";
 import { listStores } from "@/server/catalog";
@@ -20,9 +22,9 @@ async function CheckoutBody() {
   const stores = await listStores();
 
   return (
-    <div className="mx-auto grid w-full max-w-6xl gap-6 px-4 py-8">
-      <div className="max-w-2xl space-y-2">
-        <h1 className="text-3xl font-semibold">{t("title")}</h1>
+    <PageFrame>
+      <div className={introClass}>
+        <h1 className={pageTitleClass}>{t("title")}</h1>
         <p>{t("intro")}</p>
       </div>
       <CheckoutForm
@@ -33,7 +35,7 @@ async function CheckoutBody() {
           city: store.city,
         }))}
       />
-    </div>
+    </PageFrame>
   );
 }
 
@@ -44,9 +46,9 @@ export default async function CheckoutPage({ params }: { params: Promise<{ local
   return (
     <Suspense
       fallback={
-        <div className="mx-auto max-w-6xl px-4 py-8">
+        <PageFrame>
           <LoadingLabel />
-        </div>
+        </PageFrame>
       }
     >
       <CheckoutBody />

@@ -1,0 +1,18 @@
+---
+description: Ron Depot shop design system for customer-facing UI
+globs: src/app/**/(shop)/**,src/app/**/(auth)/**,src/components/shop/**,src/components/layout/**,src/app/globals.css
+alwaysApply: false
+---
+
+# Shop design system
+
+Before editing shop UI, read `.superdesign/design-system.md` and use the pieces it names.
+
+- Color comes from tokens in `src/app/globals.css`. Use `bg-stage` and `hover:bg-primary-hover`. Do not add raw brand hex in class names.
+- Anton (`displayLabelClass`, `displayProductClass`, `displayBannerClass`) is for category tiles, product cards, the product-page title, and store addresses. Cart lines, order lines, and buy-again names stay Geist. Geist `pageTitleClass` is for interface titles.
+- Wrap shop pages in `PageFrame`. Auth uses `width="form"`. Catalog, product, and cart use `canvas`.
+- Purchase and auth submits use `Button` `variant="commit"`. The cart continue pill uses `variant="quiet"`. Text links use `textLinkClass` or `textLinkPrimaryClass`.
+- Store cards use `storeCardClass`. Bordered panels use `panelClass`.
+- Keep motion at 200ms for cards and pills, and keep `prefers-reduced-motion` guards.
+
+Do not apply this system to `src/app/[locale]/admin/**`. Leave the default `Button` variant there.

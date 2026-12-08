@@ -2,7 +2,9 @@
 
 import { useTranslations } from "next-intl";
 
+import { pageTitleClass, panelClass } from "@/components/shop/shop-styles";
 import { Button } from "@/components/ui/button";
+import { cn } from "cn";
 import { setAgeAction } from "@/server/actions";
 
 export function AgeGate() {
@@ -10,8 +12,8 @@ export function AgeGate() {
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-background p-4">
-      <div className="w-full max-w-lg rounded-lg border border-border bg-card p-6">
-        <h1 className="text-3xl font-semibold text-balance">{t("title")}</h1>
+      <div className={cn(panelClass, "w-full max-w-lg p-6")}>
+        <h1 className={cn(pageTitleClass, "text-balance")}>{t("title")}</h1>
         <p className="mt-3 text-base text-muted-foreground">{t("body")}</p>
         <div className="mt-6 grid gap-3">
           <form action={setAgeAction}>
