@@ -120,7 +120,8 @@ async function main() {
   for (const item of seedProducts) {
     const categoryId = categoryBySlug.get(item.category);
     if (!categoryId) {
-      throw new Error(`Missing category ${item.category}`);
+      console.info(`[rondepot] skipped ${item.slug}; category ${item.category} is not in the catalog`);
+      continue;
     }
 
     const [existing] = await db
