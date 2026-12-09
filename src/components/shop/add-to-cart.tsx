@@ -14,11 +14,15 @@ type VariantOption = {
   id: string;
   sizeLabel: string;
   priceCents: number;
+  compareAtCents: number | null;
   stock: number;
 };
 
-function initialVariantId(variants: VariantOption[]) {
-  return (variants.find((variant) => variant.stock > 0) ?? variants[0])?.id ?? "";
+function initialVariantId(variants: VariantOption[], preferredId?: string) {
+  const preferred = preferredId
+    ? variants.find((variant) => variant.id === preferredId && variant.stock > 0)
+    : undefined;
+  return (preferred ?? variants.find((variant) => variant.stock > 0) ?? variants[0])?.id ?? "";
 }
 
 function SlidingQuantity({ value }: { value: number }) {
@@ -53,9 +57,27 @@ function SlidingQuantity({ value }: { value: number }) {
   );
 }
 
-function PriceFigure({ amount, variantId }: { amount: string; variantId: string }) {
+function PriceFigure({
+  amount,
+  compareAt,
+  wasLabel,
+  variantId,
+}: {
+  amount: string;
+  compareAt: string | null;
+  wasLabel: string | null;
+  variantId: string;
+}) {
   return (
-    <p aria-live="polite">
+    <p aria-live="polite" className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+      {compareAt && wasLabel ? (
+        <>
+          <span className="sr-only">{wasLabel}</span>
+          <span aria-hidden="true" className="text-lg text-muted-foreground line-through tabular-nums">
+            {compareAt}
+          </span>
+        </>
+      ) : null}
       <span key={variantId} className="price-in inline-block text-4xl font-semibold tabular-nums text-foreground">
         {amount}
       </span>
@@ -75,19 +97,23 @@ function AddButton({ disabled, label }: { disabled: boolean; label: string }) {
 export function AddToCart({
   description,
   variants,
+  initialSizeId,
 }: {
   description: string;
   variants: VariantOption[];
+  initialSizeId?: string;
 }) {
   const t = useTranslations("Product");
   const cart = useCart();
-  const [variantId, setVariantId] = useState(() => initialVariantId(variants));
+  const [variantId, setVariantId] = useState(() => initialVariantId(variants, initialSizeId));
   const [quantity, setQuantity] = useState(1);
   const [message, setMessage] = useState("");
   const selected = variants.find((variant) => variant.id === variantId) ?? variants[0];
   const unavailable = !selected || selected.stock <= 0;
   const max = selected?.stock ?? 0;
   const selectedPrice = selected ? formatDop(selected.priceCents) : "";
+  const selectedCompare =
+    selected?.compareAtCents != null ? formatDop(selected.compareAtCents) : null;
   const canDecrease = quantity > 1;
   const canIncrease = !unavailable && quantity < max;
   const actionLabel = unavailable ? t("unavailable") : t("add");
@@ -112,17 +138,23 @@ export function AddToCart({
       }}
     >
       <p className="max-w-[70ch] text-base leading-relaxed text-muted-foreground">{description}</p>
-      <PriceFigure amount={selectedPrice} variantId={selected.id} />
+      <PriceFigure
+        amount={selectedPrice}
+        compareAt={selectedCompare}
+        wasLabel={selectedCompare ? t("wasPrice", { price: selectedCompare }) : null}
+        variantId={selected.id}
+      />
       <fieldset>
         <legend className="sr-only">{t("size")}</legend>
-        <div className={variants.length > 1 ? "grid grid-cols-2 gap-2" : "grid max-w-xs grid-cols-1"}>
+        <div className={variants.length > 1 ? "grid grid-cols-2 gap-x-2 gap-y-4 pt-3" : "grid max-w-xs grid-cols-1 pt-3"}>
           {variants.map((variant) => {
             const out = variant.stock <= 0;
             const active = variant.id === selected.id;
+            const onOffer = variant.compareAtCents != null;
             return (
               <label
                 key={variant.id}
-                className={`relative grid min-h-11 gap-1 rounded-lg border-2 px-4 py-3 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-ring motion-safe:transition-colors ${
+                className={`relative grid min-h-11 gap-1 overflow-visible rounded-lg border-2 px-4 py-3 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-ring motion-safe:transition-colors ${
                   active ? "border-primary bg-secondary" : "border-border bg-card"
                 } ${out ? "text-muted-foreground" : "text-foreground"}`}
               >
@@ -139,6 +171,11 @@ export function AddToCart({
                     setMessage("");
                   }}
                 />
+                {onOffer ? (
+                  <span className="pointer-events-none absolute top-0 left-3 z-10 -translate-y-1/2 rounded-md bg-brand px-2 py-1 font-anton text-xs font-normal uppercase leading-none tracking-wide text-white">
+                    {t("offer")}
+                  </span>
+                ) : null}
                 <span className="text-2xl font-semibold leading-none">{variant.sizeLabel}</span>
                 <span className="text-sm text-muted-foreground">
                   {out ? t("unavailable") : t("remaining", { count: variant.stock })}

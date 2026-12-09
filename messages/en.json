@@ -34,7 +34,8 @@
     "categoriesTitle": "Choose a category",
     "storesTitle": "Pick up at either store",
     "locationCta": "See location and hours",
-    "wholesaleCta": "Cash & Carry for businesses"
+    "wholesaleCta": "Cash & Carry for businesses",
+    "offersCta": "See offers"
   },
   "Maps": {
     "openLabel": "Google Maps",
@@ -67,7 +68,8 @@
     "champan": "Champagne",
     "cerveza": "Beer",
     "cocteles": "Cocktails",
-    "otros": "Other"
+    "otros": "Other",
+    "ofertas": "Offers"
   },
   "CategoryTaglines": {
     "ron": "Dominican rums and more",
@@ -79,11 +81,13 @@
     "champan": "Sparkling wine and champagne",
     "gin": "Classic and botanical",
     "cocteles": "Ready to serve",
-    "otros": "More to take home"
+    "otros": "More to take home",
+    "ofertas": "This week's prices at the warehouse"
   },
   "Catalog": {
     "nav": "Categories",
     "empty": "This category does not have products yet.",
+    "offersEmpty": "There are no offers this week.",
     "fromPrice": "From {price}",
     "unavailable": "Some sizes are unavailable"
   },
@@ -97,6 +101,8 @@
     "unavailable": "Unavailable",
     "remaining": "{count} left",
     "added": "Added to your cart.",
+    "offer": "Offer",
+    "wasPrice": "Regular price {price}",
     "payOnPickup": "You pay when you pick it up."
   },
   "Cart": {
@@ -155,7 +161,7 @@
   },
   "Location": {
     "title": "Stores",
-    "body": "Both stores are in Santo Domingo and share the same hours."
+    "ribbon": "Pick up at either store"
   },
   "Wholesale": {
     "title": "Cash & Carry for businesses",
@@ -203,6 +209,10 @@
     "descriptionEs": "Spanish description",
     "descriptionEn": "English description",
     "active": "Visible in the shop",
+    "onOffer": "On offer",
+    "offersOnly": "Offers only",
+    "offerPrice": "Offer price",
+    "offerPriceError": "The offer price has to be lower than the regular price.",
     "sizes": "Sizes and stock",
     "size": "Size",
     "price": "Price in RD$",

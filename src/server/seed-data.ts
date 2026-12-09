@@ -1,12 +1,15 @@
 type SeedVariant = {
   sizeLabel: string;
   priceCents: number;
+  offerPriceCents?: number;
   stock: number;
 };
 
 type SeedProduct = {
   slug: string;
-  category: string;
+  category?: string;
+  offersOnly?: boolean;
+  isOnOffer?: boolean;
   brand: string;
   name: string;
   descriptionEs: string;
@@ -22,9 +25,10 @@ export const seedProducts: SeedProduct[] = [
     name: "Bruma Dorada",
     descriptionEs: "Ron ámbar con notas de caña tostada y vainilla. Tómalo solo o con hielo.",
     descriptionEn: "Amber rum with toasted cane and vanilla. Drink it neat or over ice.",
+    isOnOffer: true,
     variants: [
       { sizeLabel: "750 ml", priceCents: 189000, stock: 18 },
-      { sizeLabel: "1 L", priceCents: 239000, stock: 9 },
+      { sizeLabel: "1 L", priceCents: 239000, offerPriceCents: 199000, stock: 9 },
     ],
   },
   {
@@ -61,9 +65,10 @@ export const seedProducts: SeedProduct[] = [
     name: "Valle de Ámbar",
     descriptionEs: "Whisky suave de malta ligera. El litro rinde para compartir.",
     descriptionEn: "A soft light-malt whisky. The liter is the one to share.",
+    isOnOffer: true,
     variants: [
       { sizeLabel: "700 ml", priceCents: 219000, stock: 11 },
-      { sizeLabel: "1 L", priceCents: 289000, stock: 6 },
+      { sizeLabel: "1 L", priceCents: 289000, offerPriceCents: 249000, stock: 6 },
     ],
   },
   {
@@ -178,9 +183,10 @@ export const seedProducts: SeedProduct[] = [
     name: "Lager del Puerto",
     descriptionEs: "Lager clara y ligera. También está el paquete de seis.",
     descriptionEn: "A clear, light lager. The six-pack is here too.",
+    isOnOffer: true,
     variants: [
       { sizeLabel: "355 ml", priceCents: 18000, stock: 48 },
-      { sizeLabel: "Six pack", priceCents: 98000, stock: 20 },
+      { sizeLabel: "Six pack", priceCents: 98000, offerPriceCents: 79000, stock: 20 },
     ],
   },
   {
@@ -248,5 +254,15 @@ export const seedProducts: SeedProduct[] = [
       { sizeLabel: "750 ml", priceCents: 99000, stock: 10 },
       { sizeLabel: "1 L", priceCents: 128000, stock: 7 },
     ],
+  },
+  {
+    slug: "bruma-y-lager",
+    offersOnly: true,
+    isOnOffer: true,
+    brand: "Ron Depot",
+    name: "Bruma y Lager",
+    descriptionEs: "Una botella de Bruma Dorada 750 ml y un six pack de Lager del Puerto.",
+    descriptionEn: "A 750 ml bottle of Bruma Dorada and a six-pack of Lager del Puerto.",
+    variants: [{ sizeLabel: "Combo", priceCents: 287000, offerPriceCents: 249000, stock: 8 }],
   },
 ];

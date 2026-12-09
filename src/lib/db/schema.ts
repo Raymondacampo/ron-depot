@@ -104,15 +104,15 @@ export const category = pgTable("category", {
 export const product = pgTable("product", {
   id: uuid("id").defaultRandom().primaryKey(),
   slug: text("slug").notNull().unique(),
-  categoryId: uuid("category_id")
-    .notNull()
-    .references(() => category.id, { onDelete: "restrict" }),
+  categoryId: uuid("category_id").references(() => category.id, { onDelete: "restrict" }),
   brand: text("brand").notNull(),
   name: text("name").notNull(),
   descriptionEs: text("description_es").notNull(),
   descriptionEn: text("description_en").notNull(),
   imageUrl: text("image_url").notNull(),
   isActive: boolean("is_active").notNull().default(true),
+  isOnOffer: boolean("is_on_offer").notNull().default(false),
+  offersOnly: boolean("offers_only").notNull().default(false),
 });
 
 export const productVariant = pgTable(
@@ -124,6 +124,7 @@ export const productVariant = pgTable(
       .references(() => product.id, { onDelete: "restrict" }),
     sizeLabel: text("size_label").notNull(),
     priceCents: integer("price_cents").notNull(),
+    offerPriceCents: integer("offer_price_cents"),
     stock: integer("stock").notNull().default(0),
     isActive: boolean("is_active").notNull().default(true),
   },

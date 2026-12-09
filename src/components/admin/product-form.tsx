@@ -14,6 +14,7 @@ type VariantDraft = {
   id?: string;
   sizeLabel: string;
   price: string;
+  offerPrice: string;
   stock: number;
   isActive: boolean;
 };
@@ -27,6 +28,8 @@ type ProductDraft = {
   descriptionEs: string;
   descriptionEn: string;
   isActive: boolean;
+  isOnOffer: boolean;
+  offersOnly: boolean;
   variants: VariantDraft[];
 };
 
@@ -46,8 +49,11 @@ export function ProductForm({ product }: { product?: ProductDraft }) {
   const categories = useTranslations("Categories");
   const [state, action, pending] = useActionState(saveProductAction, initialState);
   const [slug, setSlug] = useState(product?.slug ?? "");
+  const [onOffer, setOnOffer] = useState(product?.isOnOffer ?? false);
+  const [offersOnly, setOffersOnly] = useState(product?.offersOnly ?? false);
+  const [categorySlug, setCategorySlug] = useState(product?.categorySlug || CATEGORIES[0].slug);
   const [variants, setVariants] = useState<VariantDraft[]>(
-    product?.variants ?? [{ sizeLabel: "750 ml", price: "100.00", stock: 0, isActive: true }],
+    product?.variants ?? [{ sizeLabel: "750 ml", price: "100.00", offerPrice: "", stock: 0, isActive: true }],
   );
 
   return (
@@ -81,21 +87,24 @@ export function ProductForm({ product }: { product?: ProductDraft }) {
         <Label htmlFor="brand">{t("brand")}</Label>
         <Input id="brand" name="brand" defaultValue={product?.brand} required />
       </div>
-      <div className="grid gap-2">
-        <Label htmlFor="categorySlug">{t("category")}</Label>
-        <select
-          id="categorySlug"
-          name="categorySlug"
-          defaultValue={product?.categorySlug ?? CATEGORIES[0].slug}
-          className="h-11 rounded-lg border border-input bg-card px-3 text-base"
-        >
-          {CATEGORIES.map((category) => (
-            <option key={category.slug} value={category.slug}>
-              {categories(category.slug)}
-            </option>
-          ))}
-        </select>
-      </div>
+      {offersOnly ? null : (
+        <div className="grid gap-2">
+          <Label htmlFor="categorySlug">{t("category")}</Label>
+          <select
+            id="categorySlug"
+            name="categorySlug"
+            value={categorySlug}
+            onChange={(event) => setCategorySlug(event.target.value)}
+            className="h-11 rounded-lg border border-input bg-card px-3 text-base"
+          >
+            {CATEGORIES.map((category) => (
+              <option key={category.slug} value={category.slug}>
+                {categories(category.slug)}
+              </option>
+            ))}
+          </select>
+        </div>
+      )}
       <div className="grid gap-2">
         <Label htmlFor="descriptionEs">{t("descriptionEs")}</Label>
         <Textarea id="descriptionEs" name="descriptionEs" className="min-h-28 bg-card text-base" defaultValue={product?.descriptionEs} required />
@@ -107,6 +116,36 @@ export function ProductForm({ product }: { product?: ProductDraft }) {
       <label className="flex min-h-11 items-center gap-3 text-sm">
         <input type="checkbox" name="isActive" defaultChecked={product?.isActive ?? true} />
         {t("active")}
+      </label>
+      <label className="flex min-h-11 items-center gap-3 text-sm">
+        <input
+          type="checkbox"
+          name="isOnOffer"
+          checked={onOffer}
+          onChange={(event) => {
+            const next = event.target.checked;
+            setOnOffer(next);
+            if (!next) {
+              setOffersOnly(false);
+            }
+          }}
+        />
+        {t("onOffer")}
+      </label>
+      <label className="flex min-h-11 items-center gap-3 text-sm">
+        <input
+          type="checkbox"
+          name="offersOnly"
+          checked={offersOnly}
+          onChange={(event) => {
+            const next = event.target.checked;
+            setOffersOnly(next);
+            if (next) {
+              setOnOffer(true);
+            }
+          }}
+        />
+        {t("offersOnly")}
       </label>
       <fieldset className="grid gap-3">
         <legend className="font-semibold">{t("sizes")}</legend>
@@ -135,6 +174,20 @@ export function ProductForm({ product }: { product?: ProductDraft }) {
                   setVariants((current) =>
                     current.map((item, itemIndex) =>
                       itemIndex === index ? { ...item, price: event.target.value } : item,
+                    ),
+                  )
+                }
+              />
+            </div>
+            <div className="grid gap-2">
+              <Label htmlFor={`offer-${index}`}>{t("offerPrice")}</Label>
+              <Input
+                id={`offer-${index}`}
+                value={variant.offerPrice}
+                onChange={(event) =>
+                  setVariants((current) =>
+                    current.map((item, itemIndex) =>
+                      itemIndex === index ? { ...item, offerPrice: event.target.value } : item,
                     ),
                   )
                 }
@@ -187,7 +240,7 @@ export function ProductForm({ product }: { product?: ProductDraft }) {
           onClick={() =>
             setVariants((current) => [
               ...current,
-              { sizeLabel: "", price: "", stock: 0, isActive: true },
+              { sizeLabel: "", price: "", offerPrice: "", stock: 0, isActive: true },
             ])
           }
         >

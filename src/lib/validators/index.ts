@@ -59,26 +59,33 @@ export const variantInputSchema = z.object({
   id: z.uuid().optional(),
   sizeLabel: z.string().trim().min(1).max(40),
   price: z.string().trim().min(1).max(20),
+  offerPrice: z.string().trim().max(20).optional(),
   stock: z.number().int().min(0).max(100000),
   isActive: z.boolean(),
 });
 
-export const productInputSchema = z.object({
-  id: z.uuid().optional(),
-  slug: z
-    .string()
-    .trim()
-    .min(2)
-    .max(80)
-    .regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/),
-  categorySlug: z.enum(categorySlugs),
-  brand: z.string().trim().min(1).max(80),
-  name: z.string().trim().min(1).max(120),
-  descriptionEs: z.string().trim().min(1).max(800),
-  descriptionEn: z.string().trim().min(1).max(800),
-  isActive: z.boolean(),
-  variants: z.array(variantInputSchema).min(1).max(8),
-});
+export const productInputSchema = z
+  .object({
+    id: z.uuid().optional(),
+    slug: z
+      .string()
+      .trim()
+      .min(2)
+      .max(80)
+      .regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/),
+    categorySlug: z.enum(categorySlugs).optional(),
+    brand: z.string().trim().min(1).max(80),
+    name: z.string().trim().min(1).max(120),
+    descriptionEs: z.string().trim().min(1).max(800),
+    descriptionEn: z.string().trim().min(1).max(800),
+    isActive: z.boolean(),
+    isOnOffer: z.boolean(),
+    offersOnly: z.boolean(),
+    variants: z.array(variantInputSchema).min(1).max(8),
+  })
+  .refine((data) => data.offersOnly || Boolean(data.categorySlug), {
+    path: ["categorySlug"],
+  });
 
 export const orderStatusSchema = z.enum([
   "placed",

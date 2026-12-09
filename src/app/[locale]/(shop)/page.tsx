@@ -2,10 +2,11 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 
 import { HeroSlider } from "@/components/shop/brand-hero";
 import { CategoryTile } from "@/components/shop/category-tile";
+import { OffersBand } from "@/components/shop/offers-band";
 import { PageFrame } from "@/components/shop/page-frame";
 import { displayLabelClass, sectionTitleClass, storeCardClass, textLinkClass } from "@/components/shop/shop-styles";
 import { StoreMap } from "@/components/shop/store-map";
-import { CATEGORIES, STORES } from "@/lib/catalog";
+import { CATEGORIES, OFFERS_SLUG, STORES } from "@/lib/catalog";
 import { Link } from "@/lib/i18n/navigation";
 import { cn } from "cn";
 
@@ -14,9 +15,12 @@ export const instant = false;
 export default async function HomePage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   setRequestLocale(locale);
-  const t = await getTranslations("Home");
-  const categories = await getTranslations("Categories");
-  const hours = await getTranslations("Hours");
+  const [t, categories, taglines, hours] = await Promise.all([
+    getTranslations("Home"),
+    getTranslations("Categories"),
+    getTranslations("CategoryTaglines"),
+    getTranslations("Hours"),
+  ]);
 
   return (
     <div className="grid w-full">
@@ -27,7 +31,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
           aria-hidden
           className="pointer-events-none absolute inset-0 bg-[#01062c] bg-[url('/brand/hero-mobile.jpg')] bg-size-[100%_auto] bg-top bg-repeat-y md:bg-[url('/brand/hero-desktop.jpg')]"
         /> */}
-        <PageFrame className="relative gap-10 py-4 md:py-10">
+        <PageFrame className="relative py-4 md:pt-10 md:pb-6">
           <section>
             {/* <h2 className="text-2xl font-semibold">{t("categoriesTitle")}</h2> */}
             <ul className="mt-4 grid grid-cols-2 gap-4 md:grid-cols-4">
@@ -38,6 +42,9 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
               ))}
             </ul>
           </section>
+        </PageFrame>
+        <OffersBand title={categories(OFFERS_SLUG)} tagline={taglines(OFFERS_SLUG)} cta={t("offersCta")} />
+        <PageFrame className="relative gap-10 py-4 md:py-10">
           <section className="grid gap-4">
             <h2 className={sectionTitleClass}>{t("storesTitle")}</h2>
             <div className="grid gap-4 md:grid-cols-2">

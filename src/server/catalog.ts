@@ -10,7 +10,7 @@ export async function getCategoryWithProducts(slug: string) {
     where: eq(category.slug, slug),
     with: {
       products: {
-        where: eq(product.isActive, true),
+        where: and(eq(product.isActive, true), eq(product.offersOnly, false)),
         orderBy: [asc(product.name)],
         with: {
           variants: {
@@ -18,6 +18,19 @@ export async function getCategoryWithProducts(slug: string) {
             orderBy: [asc(productVariant.priceCents)],
           },
         },
+      },
+    },
+  });
+}
+
+export async function listOfferProducts() {
+  return db.query.product.findMany({
+    where: and(eq(product.isActive, true), eq(product.isOnOffer, true)),
+    orderBy: [asc(product.name)],
+    with: {
+      variants: {
+        where: eq(productVariant.isActive, true),
+        orderBy: [asc(productVariant.priceCents)],
       },
     },
   });

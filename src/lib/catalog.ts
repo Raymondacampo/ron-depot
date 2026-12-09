@@ -45,11 +45,29 @@ export const CATEGORIES = [
 
 export type CategorySlug = (typeof CATEGORIES)[number]["slug"];
 
+export const OFFERS_SLUG = "ofertas" as const;
+
+export type OffersSlug = typeof OFFERS_SLUG;
+
+export type ShelfSlug = CategorySlug | OffersSlug;
+
+export const OFFERS_ART = {
+  mobile: "/brand/slides/offers-mobile.jpg",
+  desktop: "/brand/slides/offers-desktop.jpg",
+} as const;
+
 export function isCategorySlug(value: string): value is CategorySlug {
   return CATEGORIES.some((category) => category.slug === value);
 }
 
-export function getCategoryImageUrl(slug: CategorySlug): string | undefined {
+export function isOffersSlug(value: string): value is OffersSlug {
+  return value === OFFERS_SLUG;
+}
+
+export function getCategoryImageUrl(slug: ShelfSlug): string | undefined {
+  if (slug === OFFERS_SLUG) {
+    return OFFERS_ART.desktop;
+  }
   const category = CATEGORIES.find((item) => item.slug === slug);
   if (!category || !("imageUrl" in category)) {
     return undefined;

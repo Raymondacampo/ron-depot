@@ -8,7 +8,7 @@ import { cn } from "cn";
 import { CartLink } from "@/components/layout/cart-link";
 import { LocaleSwitcher } from "@/components/layout/locale-switcher";
 import { MenuLink } from "@/components/layout/menu-link";
-import { CATEGORIES } from "@/lib/catalog";
+import { CATEGORIES, OFFERS_SLUG } from "@/lib/catalog";
 import { Link, usePathname } from "@/lib/i18n/navigation";
 
 const FOCUSABLE =
@@ -249,6 +249,15 @@ function CatalogMenu() {
   return (
     <nav aria-label={t("nav")} className="mb-4 border-b border-border pb-6">
       <ul className="flex flex-col items-start gap-5 px-4">
+        <li>
+          <Link
+            href={`/catalog/${OFFERS_SLUG}`}
+            aria-current={pathname === `/catalog/${OFFERS_SLUG}` ? "page" : undefined}
+            className={categoryLinkClassName}
+          >
+            {labels(OFFERS_SLUG)}
+          </Link>
+        </li>
         {CATEGORIES.map((category) => {
           const href = `/catalog/${category.slug}` as const;
           const isCurrent = pathname === href;

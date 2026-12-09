@@ -18,7 +18,7 @@ import {
   productVariant,
   store,
 } from "@/lib/db/schema";
-import { parseDopToCents } from "@/lib/money";
+import { parseDopToCents, resolvePrice } from "@/lib/money";
 import { redirectTo } from "@/lib/redirect";
 import { safeInternalPath } from "@/lib/paths";
 import {
@@ -229,7 +229,7 @@ export async function getCartSnapshot(variantIds: string[]) {
     .map((row) => ({
       id: row.id,
       sizeLabel: row.sizeLabel,
-      priceCents: row.priceCents,
+      priceCents: resolvePrice(row.product.isOnOffer, row.priceCents, row.offerPriceCents).priceCents,
       stock: row.stock,
       isActive: row.isActive,
       productName: row.product.name,
@@ -315,11 +315,13 @@ export async function placeOrderAction(
         if (!variant || !item || !variant.isActive || !item.isActive || variant.stock < line.quantity) {
           throw new StockConflict();
         }
+        const unitPriceCents = resolvePrice(item.isOnOffer, variant.priceCents, variant.offerPriceCents).priceCents;
         return {
           variant,
           item,
           quantity: line.quantity,
-          lineTotalCents: variant.priceCents * line.quantity,
+          unitPriceCents,
+          lineTotalCents: unitPriceCents * line.quantity,
         };
       });
 
@@ -364,7 +366,7 @@ export async function placeOrderAction(
           productName: snapshot.item.name,
           brand: snapshot.item.brand,
           sizeLabel: snapshot.variant.sizeLabel,
-          unitPriceCents: snapshot.variant.priceCents,
+          unitPriceCents: snapshot.unitPriceCents,
           quantity: snapshot.quantity,
           lineTotalCents: snapshot.lineTotalCents,
         })),
@@ -396,15 +398,18 @@ export async function saveProductAction(
     variants = [];
   }
 
+  const offersOnly = formData.get("offersOnly") === "on";
   const parsed = productInputSchema.safeParse({
     id: formData.get("id") || undefined,
     slug: formData.get("slug"),
-    categorySlug: formData.get("categorySlug"),
+    categorySlug: offersOnly ? undefined : formData.get("categorySlug") || undefined,
     brand: formData.get("brand"),
     name: formData.get("name"),
     descriptionEs: formData.get("descriptionEs"),
     descriptionEn: formData.get("descriptionEn"),
     isActive: formData.get("isActive") === "on",
+    isOnOffer: offersOnly || formData.get("isOnOffer") === "on",
+    offersOnly,
     variants,
   });
 
@@ -412,23 +417,41 @@ export async function saveProductAction(
     return { error: t("variantError") };
   }
 
-  const priced = parsed.data.variants.map((variant) => {
+  const priced: Array<
+    (typeof parsed.data.variants)[number] & { priceCents: number; offerPriceCents: number | null }
+  > = [];
+  for (const variant of parsed.data.variants) {
     const priceCents = parseDopToCents(variant.price);
-    return { ...variant, priceCents };
-  });
-
-  if (priced.some((variant) => variant.priceCents === null || variant.priceCents <= 0)) {
-    return { error: t("priceError") };
+    if (priceCents === null || priceCents <= 0) {
+      return { error: t("priceError") };
+    }
+    const offerRaw = variant.offerPrice?.trim() ?? "";
+    let offerPriceCents: number | null = null;
+    if (offerRaw) {
+      const parsedOffer = parseDopToCents(offerRaw);
+      if (parsedOffer === null || parsedOffer <= 0 || parsedOffer >= priceCents) {
+        return { error: t("offerPriceError") };
+      }
+      offerPriceCents = parsedOffer;
+    }
+    priced.push({ ...variant, priceCents, offerPriceCents });
   }
 
-  const [categoryRow] = await db
-    .select()
-    .from(category)
-    .where(eq(category.slug, parsed.data.categorySlug))
-    .limit(1);
+  let categoryId: string | null = null;
+  if (!parsed.data.offersOnly) {
+    if (!parsed.data.categorySlug) {
+      return { error: t("variantError") };
+    }
+    const [categoryRow] = await db
+      .select()
+      .from(category)
+      .where(eq(category.slug, parsed.data.categorySlug))
+      .limit(1);
 
-  if (!categoryRow) {
-    return { error: t("variantError") };
+    if (!categoryRow) {
+      return { error: t("variantError") };
+    }
+    categoryId = categoryRow.id;
   }
 
   const locale = await getLocale();
@@ -449,12 +472,14 @@ export async function saveProductAction(
         .update(product)
         .set({
           slug: parsed.data.slug,
-          categoryId: categoryRow.id,
+          categoryId,
           brand: parsed.data.brand,
           name: parsed.data.name,
           descriptionEs: parsed.data.descriptionEs,
           descriptionEn: parsed.data.descriptionEn,
           isActive: parsed.data.isActive,
+          isOnOffer: parsed.data.isOnOffer,
+          offersOnly: parsed.data.offersOnly,
         })
         .where(eq(product.id, id));
     } else {
@@ -462,13 +487,15 @@ export async function saveProductAction(
         .insert(product)
         .values({
           slug: parsed.data.slug,
-          categoryId: categoryRow.id,
+          categoryId,
           brand: parsed.data.brand,
           name: parsed.data.name,
           descriptionEs: parsed.data.descriptionEs,
           descriptionEn: parsed.data.descriptionEn,
           imageUrl: "/placeholders/generic.svg",
           isActive: parsed.data.isActive,
+          isOnOffer: parsed.data.isOnOffer,
+          offersOnly: parsed.data.offersOnly,
         })
         .returning({ id: product.id });
       id = created?.id;
@@ -485,9 +512,6 @@ export async function saveProductAction(
     const kept = new Set<string>();
 
     for (const variant of priced) {
-      if (variant.priceCents === null) {
-        continue;
-      }
       if (variant.id) {
         kept.add(variant.id);
         await tx
@@ -495,6 +519,7 @@ export async function saveProductAction(
           .set({
             sizeLabel: variant.sizeLabel,
             priceCents: variant.priceCents,
+            offerPriceCents: variant.offerPriceCents,
             stock: variant.stock,
             isActive: variant.isActive,
           })
@@ -504,6 +529,7 @@ export async function saveProductAction(
           productId: id,
           sizeLabel: variant.sizeLabel,
           priceCents: variant.priceCents,
+          offerPriceCents: variant.offerPriceCents,
           stock: variant.stock,
           isActive: variant.isActive,
         });

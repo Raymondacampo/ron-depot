@@ -34,7 +34,8 @@
     "categoriesTitle": "Elige una categoría",
     "storesTitle": "Recoge en cualquiera de las dos tiendas",
     "locationCta": "Ver ubicación y horario",
-    "wholesaleCta": "Cash & Carry para negocios"
+    "wholesaleCta": "Cash & Carry para negocios",
+    "offersCta": "Ver ofertas"
   },
   "Maps": {
     "openLabel": "Google Maps",
@@ -67,7 +68,8 @@
     "champan": "Champán",
     "cerveza": "Cerveza",
     "cocteles": "Cócteles",
-    "otros": "Otros"
+    "otros": "Otros",
+    "ofertas": "Ofertas"
   },
   "CategoryTaglines": {
     "ron": "Rones dominicanos y del mundo",
@@ -79,11 +81,13 @@
     "champan": "Espumantes y champagne",
     "gin": "Botánicos y clásicos",
     "cocteles": "Listos para servir",
-    "otros": "Más para llevar"
+    "otros": "Más para llevar",
+    "ofertas": "Precios de esta semana"
   },
   "Catalog": {
     "nav": "Categorías",
     "empty": "Esta categoría todavía no tiene productos.",
+    "offersEmpty": "Esta semana no hay ofertas.",
     "fromPrice": "Desde {price}",
     "unavailable": "Hay tamaños no disponibles"
   },
@@ -97,6 +101,8 @@
     "unavailable": "No disponible",
     "remaining": "Quedan {count}",
     "added": "Listo, ya está en tu carrito.",
+    "offer": "Oferta",
+    "wasPrice": "Precio regular {price}",
     "payOnPickup": "Lo pagas al recogerlo."
   },
   "Cart": {
@@ -155,7 +161,7 @@
   },
   "Location": {
     "title": "Tiendas",
-    "body": "Las dos tiendas están en Santo Domingo y comparten el mismo horario."
+    "ribbon": "Recoge en cualquiera de las dos"
   },
   "Wholesale": {
     "title": "Cash & Carry para negocios",
@@ -203,6 +209,10 @@
     "descriptionEs": "Descripción en español",
     "descriptionEn": "Descripción en inglés",
     "active": "Visible en la tienda",
+    "onOffer": "En ofertas",
+    "offersOnly": "Solo en ofertas",
+    "offerPrice": "Precio de oferta",
+    "offerPriceError": "El precio de oferta tiene que ser menor que el precio regular.",
     "sizes": "Tamaños e inventario",
     "size": "Tamaño",
     "price": "Precio en RD$",

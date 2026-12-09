@@ -12,9 +12,9 @@ The home page is a promo carousel, then an eight-category grid, then two store c
 
 ## Principles
 
-- Anton names a category, a product-page title, a product card, and a store address. Geist runs list rows: cart lines, order lines, and buy-again names, plus prices, forms, and page titles.
+- Anton names a category, a product-page title, a product card, a store address, and the location page title. Geist runs list rows: cart lines, order lines, and buy-again names, plus prices, forms, and page titles.
 - One commit control from product through checkout: a pill, 56px tall, primary blue, darker hover, blue drop shadow, 200ms.
-- Boldness stays on the catalog banner (photo, Anton, red ribbon) and the commit button. Cards, type, and motion stay quiet.
+- Boldness stays on the catalog banner (photo, Anton, red ribbon), the location banner (stage, Anton, red ribbon, no photo), and the commit button. Cards, type, and motion stay quiet.
 - Motion answers the pointer and turns off under `prefers-reduced-motion`.
 - Do not add a new palette, a serif, or a display face other than Anton.
 
@@ -24,7 +24,7 @@ Tokens live in `src/app/globals.css`. Use the theme colors. Do not paint these a
 
 | Token | Value | Use |
 | --- | --- | --- |
-| `--stage` / `bg-stage` | `#01062c` | Header, hero stage, catalog fallback |
+| `--stage` / `bg-stage` | `#01062c` | Header, hero stage, catalog fallback, location banner |
 | `--primary` | `#042085` | Commit fill, focus ring |
 | `--primary-hover` / `hover:bg-primary-hover` | `#021456` | Commit hover. Darker, not a tint |
 | `--brand` | `#b20e38` | Language pill, catalog ribbon, cart count, active category underline |
@@ -45,11 +45,11 @@ Fonts load in `src/app/layout.tsx`: Geist (`font-sans`) and Anton (`font-anton`)
 
 Classes live in `src/components/shop/shop-styles.ts`.
 
-- `displayBannerClass`: catalog title. Anton, white, `text-5xl`, `md:text-7xl`.
-- `displayRibbonClass`: catalog tagline on the brand-red ribbon. Leave the banner composition as it is.
+- `displayBannerClass`: catalog title and the location page title. Anton, white, `text-5xl`, `md:text-7xl`.
+- `displayRibbonClass`: catalog tagline and the location pickup line, on the brand-red ribbon. Leave the catalog banner composition as it is.
 - `displayProductClass`: product title. Anton, `text-4xl`, `md:text-5xl`.
 - `displayLabelClass`: category tiles, product cards, and store addresses. Add the size for the surface: product card `text-xl`, store address `text-2xl`, category tile `text-2xl md:text-3xl`. Cart lines, order lines, and buy-again names stay Geist.
-- `pageTitleClass`: Geist `text-3xl font-semibold` for checkout, location, wholesale, account, auth, cart, and order titles.
+- `pageTitleClass`: Geist `text-3xl font-semibold` for checkout, wholesale, account, auth, cart, and order titles. The location title uses `displayBannerClass`.
 - `sectionTitleClass`: Geist `text-2xl font-semibold` for a section inside a page, such as the home store heading.
 
 Line length for intros stays inside `introClass` (`max-w-2xl`). Left aligned. Body copy stays under about 70 characters.
@@ -107,6 +107,23 @@ The home hero keeps the three campaign posters and the stage. It does not add a 
 - Interval stays 5 seconds. Pause while the pointer is over the hero or focus is inside it.
 - No previous/next arrow buttons. Keep the dot buttons and the horizontal swipe.
 - Reduced motion: show the active poster still, with no zoom and no autoplay.
+
+## Location
+
+The location page opens with a full-width stage banner, then the utility background and the two store cards.
+
+- Field is `bg-stage`. No photo and no gradient.
+- The title uses `displayBannerClass`. The pickup line uses `displayRibbonClass`.
+- The banner is a sibling above `PageFrame`, full bleed in `main`, left aligned in `max-w-6xl px-4`. Vertical padding is `py-10 md:py-16`.
+- Store cards stay `storeCardClass`: address, city, map, and hours. Do not restyle them to match the banner.
+
+## Offers
+
+Ofertas is a shelf, not a drink category. Bottles stay in their drink category. Combos have no drink category and appear only on `/catalog/ofertas`.
+
+The home band sits under the eight category tiles and above the stores. It is full bleed, about 200px tall on a phone and 240px from `md` up. It uses the offers posters, the catalog banner’s left gradient, an Anton title, a brand-red ribbon in sentence case, and one white pill (`h-11`, `rounded-full`, `bg-card`) to `/catalog/ofertas`. The blue commit pill stays for purchase and sign-in. Ofertas is not a tile in the category grid. It stays first in the catalog nav and the phone menu.
+
+On the product page, a discounted size keeps the same card as the other sizes: name and stock only. A small brand-red chip hangs on the top-left corner and reads Oferta. The large price above the sizes is the offer price while that size is selected, with the regular price smaller, muted, and struck. A click from the Ofertas card opens that size already selected. A click from the drink catalog does not.
 
 ## Leave alone
 

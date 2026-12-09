@@ -24,7 +24,9 @@ async function Editor({ id }: { id: string }) {
         product={{
           id: product.id,
           slug: product.slug,
-          categorySlug: product.category.slug,
+          categorySlug: product.category?.slug ?? "",
+          isOnOffer: product.isOnOffer,
+          offersOnly: product.offersOnly,
           brand: product.brand,
           name: product.name,
           descriptionEs: product.descriptionEs,
@@ -34,6 +36,7 @@ async function Editor({ id }: { id: string }) {
             id: variant.id,
             sizeLabel: variant.sizeLabel,
             price: (variant.priceCents / 100).toFixed(2),
+            offerPrice: variant.offerPriceCents == null ? "" : (variant.offerPriceCents / 100).toFixed(2),
             stock: variant.stock,
             isActive: variant.isActive,
           })),

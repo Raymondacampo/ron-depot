@@ -41,7 +41,7 @@ async function writePlaceholders() {
   for (const item of seedProducts) {
     await writeFile(
       path.join(directory, `${item.slug}.svg`),
-      placeholderSvg(item.name, colors[item.category] ?? "#042085"),
+      placeholderSvg(item.name, colors[item.category ?? ""] ?? "#b20e38"),
     );
   }
 }
@@ -118,8 +118,9 @@ async function main() {
   const categoryBySlug = new Map(categories.map((row) => [row.slug, row.id]));
 
   for (const item of seedProducts) {
-    const categoryId = categoryBySlug.get(item.category);
-    if (!categoryId) {
+    const offersOnly = item.offersOnly ?? false;
+    const categoryId = offersOnly ? null : categoryBySlug.get(item.category ?? "");
+    if (!offersOnly && !categoryId) {
       console.info(`[rondepot] skipped ${item.slug}; category ${item.category} is not in the catalog`);
       continue;
     }
@@ -130,6 +131,7 @@ async function main() {
       .where(eq(product.slug, item.slug))
       .limit(1);
 
+    const onOffer = item.isOnOffer ?? false;
     const productId =
       existing?.id ??
       (
@@ -144,6 +146,8 @@ async function main() {
             descriptionEn: item.descriptionEn,
             imageUrl: `/placeholders/${item.slug}.svg`,
             isActive: true,
+            isOnOffer: onOffer,
+            offersOnly,
           })
           .returning({ id: product.id })
       )[0]?.id;
@@ -152,12 +156,31 @@ async function main() {
       throw new Error(`Could not save ${item.slug}`);
     }
 
+    if (existing && (onOffer || offersOnly)) {
+      await db
+        .update(product)
+        .set({
+          isOnOffer: true,
+          offersOnly,
+          categoryId: offersOnly ? null : existing.categoryId,
+        })
+        .where(eq(product.id, existing.id));
+
+      for (const variant of item.variants) {
+        await db
+          .update(productVariant)
+          .set({ offerPriceCents: variant.offerPriceCents ?? null })
+          .where(and(eq(productVariant.productId, existing.id), eq(productVariant.sizeLabel, variant.sizeLabel)));
+      }
+    }
+
     if (!existing) {
       await db.insert(productVariant).values(
         item.variants.map((variant) => ({
           productId,
           sizeLabel: variant.sizeLabel,
           priceCents: variant.priceCents,
+          offerPriceCents: variant.offerPriceCents ?? null,
           stock: variant.stock,
           isActive: true,
         })),

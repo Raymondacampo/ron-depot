@@ -29,7 +29,7 @@ async function ProductTable() {
               <div>
                 <p className="font-medium">{item.name}</p>
                 <p className="text-sm text-muted-foreground">
-                  {item.brand} · {categories(item.category.slug as "ron")} · {item.variants.reduce((sum, variant) => sum + variant.stock, 0)}
+                  {item.brand} · {item.category ? categories(item.category.slug as "ron") : t("offersOnly")} · {item.variants.reduce((sum, variant) => sum + variant.stock, 0)}
                 </p>
               </div>
               <Link href={`/admin/products/${item.id}`} className="inline-flex h-11 items-center font-medium text-primary">
