@@ -55,15 +55,13 @@ export function OffersBand({
     <PageFrame className="relative pt-14 pb-10 md:pt-24 md:pb-16">
       <section className="grid gap-6">
         <h2 className="flex justify-center">
-          <span className="grid w-full max-w-xl place-items-center md:max-w-2xl">
+          <span className="relative inline-block font-anton text-5xl font-normal uppercase leading-none tracking-wide text-white md:text-7xl">
+            <span className="relative z-10">{title}</span>
             <img
               src="/brand/layer-red-paint-stroke.png"
               alt=""
-              className="col-start-1 row-start-1 w-full translate-x-4 md:translate-x-8"
+              className="pointer-events-none absolute top-1/2 left-1/2 h-[1.42em] w-auto max-w-none -translate-x-1/2 -translate-y-1/2"
             />
-            <span className="relative z-10 col-start-1 row-start-1 px-[14%] text-center font-anton text-5xl font-normal uppercase leading-none tracking-wide text-white md:text-7xl">
-              {title}
-            </span>
           </span>
         </h2>
         <OfferPager
