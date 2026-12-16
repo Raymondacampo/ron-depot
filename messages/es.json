@@ -6,6 +6,7 @@
   "Nav": {
     "home": "Inicio",
     "location": "Tiendas",
+    "drinks": "Bebidas",
     "wholesale": "Mayoreo",
     "cart": "Carrito",
     "account": "Cuenta",
@@ -35,7 +36,8 @@
     "storesTitle": "Recoge en cualquiera de las dos tiendas",
     "locationCta": "Ver ubicación y horario",
     "wholesaleCta": "Cash & Carry para negocios",
-    "offersCta": "Ver ofertas"
+    "offersCta": "Ver ofertas",
+    "loadMore": "Ver más"
   },
   "Maps": {
     "openLabel": "Google Maps",

@@ -10,6 +10,9 @@ export const displayProductClass =
 export const displayLabelClass =
   "font-anton font-normal uppercase leading-tight tracking-wide text-foreground";
 
+export const displayBandClass =
+  "font-anton text-3xl font-normal uppercase leading-tight tracking-wide text-white md:text-4xl lg:text-5xl";
+
 export const pageTitleClass = "text-3xl font-semibold text-foreground";
 
 export const sectionTitleClass = "text-2xl font-semibold text-foreground";

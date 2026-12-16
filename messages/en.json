@@ -6,6 +6,7 @@
   "Nav": {
     "home": "Home",
     "location": "Stores",
+    "drinks": "Drinks",
     "wholesale": "Wholesale",
     "cart": "Cart",
     "account": "Account",
@@ -35,7 +36,8 @@
     "storesTitle": "Pick up at either store",
     "locationCta": "See location and hours",
     "wholesaleCta": "Cash & Carry for businesses",
-    "offersCta": "See offers"
+    "offersCta": "See offers",
+    "loadMore": "Load more"
   },
   "Maps": {
     "openLabel": "Google Maps",

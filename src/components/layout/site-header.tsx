@@ -3,6 +3,7 @@ import { getTranslations } from "next-intl/server";
 
 import { AccountMenu } from "@/components/layout/account-menu";
 import { CartLink } from "@/components/layout/cart-link";
+import { DrinksMenu } from "@/components/layout/drinks-menu";
 import { LocaleSwitcher } from "@/components/layout/locale-switcher";
 import { MobileNav } from "@/components/layout/mobile-nav";
 import { headerItemClass } from "@/components/layout/nav-styles";
@@ -28,6 +29,7 @@ export async function SiteHeader() {
           />
         </Link>
         <nav className="hidden items-center gap-1 md:flex" aria-label={t("home")}>
+          <DrinksMenu />
           <Link href="/location" className={headerItemClass}>
             {t("location")}
           </Link>

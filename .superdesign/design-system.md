@@ -8,11 +8,11 @@ Ron Depot is a cash-and-carry drinks warehouse in Santo Domingo. Customers brows
 
 Key pages: home, category catalog, product, cart, checkout, location, wholesale, account orders, sign-in.
 
-The home page is a promo carousel, then an eight-category grid, then two store cards with hours and maps. The header and footer stay on every page.
+The home page is a promo carousel, then an eight-category grid, then a brand-red stores band, then two store cards with hours and maps. The header and footer stay on every page.
 
 ## Principles
 
-- Anton names a category, a product-page title, a product card, a store address, and the location page title. Geist runs list rows: cart lines, order lines, and buy-again names, plus prices, forms, and page titles.
+- Anton names a category, a product-page title, a product card, a store address, the home stores band, and the location page title. Geist runs list rows: cart lines, order lines, and buy-again names, plus prices, forms, and page titles.
 - One commit control from product through checkout: a pill, 56px tall, primary blue, darker hover, blue drop shadow, 200ms.
 - Boldness stays on the catalog banner (photo, Anton, red ribbon), the location banner (stage, Anton, red ribbon, no photo), and the commit button. Cards, type, and motion stay quiet.
 - Motion answers the pointer and turns off under `prefers-reduced-motion`.
@@ -49,8 +49,9 @@ Classes live in `src/components/shop/shop-styles.ts`.
 - `displayRibbonClass`: catalog tagline and the location pickup line, on the brand-red ribbon. Leave the catalog banner composition as it is.
 - `displayProductClass`: product title. Anton, `text-4xl`, `md:text-5xl`.
 - `displayLabelClass`: category tiles, product cards, and store addresses. Add the size for the surface: product card `text-xl`, store address `text-2xl`, category tile `text-2xl md:text-3xl`. Cart lines, order lines, and buy-again names stay Geist.
+- `displayBandClass`: the home stores heading. Anton, white, `text-3xl`, `md:text-4xl`, `lg:text-5xl`, on a full-bleed brand-red bar.
 - `pageTitleClass`: Geist `text-3xl font-semibold` for checkout, wholesale, account, auth, cart, and order titles. The location title uses `displayBannerClass`.
-- `sectionTitleClass`: Geist `text-2xl font-semibold` for a section inside a page, such as the home store heading.
+- `sectionTitleClass`: Geist `text-2xl font-semibold` for a section inside a page. The home stores heading uses `displayBandClass`.
 
 Line length for intros stays inside `introClass` (`max-w-2xl`). Left aligned. Body copy stays under about 70 characters.
 
@@ -62,6 +63,8 @@ Line length for intros stays inside `introClass` (`max-w-2xl`). Left aligned. Bo
 - `canvas` wraps the column in a full-width white merchandise background. Use it on catalog results, product, and cart.
 
 Header logo: `/brand/logo.jpg`, height 40px on phones and 56px from `sm` up, on the stage bar with a white/10 bottom border. Header links are white, `text-sm`, `font-medium`, with `hover:bg-white/10`. Classes: `src/components/layout/nav-styles.ts`.
+
+From `md` up, Bebidas / Drinks sits before Tiendas. The pointer over the word or the list opens a navy dropdown under the word: Ofertas, then the eight categories, in the header’s type (`text-sm`, white, `hover:bg-white/10`). Leaving both closes it. The panel eases in over 300ms. The phone menu is unchanged and already lists those shelves. The catalog strip stays on catalog pages.
 
 Controls that are not commit pills are at least 44px tall (`h-11` or `size-11`).
 
@@ -121,9 +124,26 @@ The location page opens with a full-width stage banner, then the utility backgro
 
 Ofertas is a shelf, not a drink category. Bottles stay in their drink category. Combos have no drink category and appear only on `/catalog/ofertas`.
 
-The home band sits under the eight category tiles and above the stores. It is full bleed, about 200px tall on a phone and 240px from `md` up. It uses the offers posters, the catalog banner’s left gradient, an Anton title, a brand-red ribbon in sentence case, and one white pill (`h-11`, `rounded-full`, `bg-card`) to `/catalog/ofertas`. The blue commit pill stays for purchase and sign-in. Ofertas is not a tile in the category grid. It stays first in the catalog nav and the phone menu.
+The home list sits under the eight category tiles and above the stores, inside `PageFrame`. It uses the same offer cards as the Ofertas catalog: chip, stacked prices, and the size link. The shelf name is centered Anton, white, and uppercase, sitting on `/brand/layer-red-paint-stroke.png`. The stroke is sized to the word, not the column. The product grid under it stays left aligned in `PageFrame`. Eight cards show first. Load more reveals eight more and hides when every offer is visible. Load more and the link to `/catalog/ofertas` are both `h-11` bordered pills on `bg-card`. Neither control is the blue commit pill or a brand-red pill. The offers frame ends with `pb-10 md:pb-16`, so the white shelf closes before the stores band. The section is omitted when there are no offers. Ofertas is not a tile in the category grid. It stays first in the catalog nav and the phone menu. The hero carousel still includes the offers poster.
 
 On the product page, a discounted size keeps the same card as the other sizes: name and stock only. A small brand-red chip hangs on the top-left corner and reads Oferta. The large price above the sizes is the offer price while that size is selected, with the regular price smaller, muted, and struck. A click from the Ofertas card opens that size already selected. A click from the drink catalog does not.
+
+## Home banners
+
+Brand red does one job in a single glance: the control you press, or the band you read. A full section sits between two uses of brand red.
+
+- Shelf name: the paint stroke, centered and sized to the word. Ofertas is the one merchandise shout on the home page.
+- Section break: a full-bleed band, left-aligned Anton. The stores band is this. Its color is not the color of the nearest control.
+- Page arrival: navy stage, Anton title, short red ribbon. Catalog and location only.
+- Another product list on the home page uses `sectionTitleClass`. The category grid stays untitled. The tiles are the navigation.
+
+## Home stores
+
+The stores heading is a full-bleed `bg-brand` bar between the offers list and the store cards. It is a section break, quieter than the Ofertas stroke above it.
+
+- The bar is a sibling above the stores `PageFrame`, full bleed in the home canvas. The heading uses `displayBandClass`, left aligned in `max-w-6xl px-4`. Vertical padding is `py-5 md:py-7`.
+- Spanish wraps to two lines on a phone and sits on one line once the column is wide. English stays on one line.
+- Store cards stay `storeCardClass`. The location and wholesale links stay `textLinkClass`. The frame under the bar uses `pt-6 md:pt-8`.
 
 ## Leave alone
 
