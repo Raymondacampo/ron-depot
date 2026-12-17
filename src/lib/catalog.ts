@@ -17,6 +17,8 @@ export const STORES = [
     city: "Santo Domingo",
     latitude: 18.472011,
     longitude: -69.920264,
+    phone: "+18099871414",
+    phoneDisplay: "809 987 1414",
     hours: STORE_HOURS,
   },
   {
@@ -26,6 +28,8 @@ export const STORES = [
     city: "Santo Domingo",
     latitude: 18.450521,
     longitude: -69.964856,
+    phone: "+18093317766",
+    phoneDisplay: "809 331 7766",
     hours: STORE_HOURS,
   },
 ] as const;

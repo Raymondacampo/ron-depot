@@ -88,6 +88,7 @@ Focus for shop actions is a 2px ring-colored outline. Respect `prefers-reduced-m
 ## Cards
 
 - `storeCardClass`: home, location, and wholesale store cards. Mobile shadow, border from `md` up. Address uses `displayLabelClass` at `text-2xl`.
+- Store phone: a `tel:` link with a phone icon, bold Geist, and a 44px tap target. From `md` up it sits on the address row, street on the left and the number on the right. Below `md` it sits under the hours and above the map. On location and wholesale, the hours move above the map on a phone so that order holds. A tap opens the call option.
 - `panelClass`: bordered white panel for empty states, checkout, orders, and the age gate. Add padding at the call site.
 - Category tiles stay `rounded-2xl`. Image scale on hover is 1.04 over 200ms.
 - Product cards: image and name scale to 1.05 over 200ms. Do not scale the name past the image.
@@ -143,7 +144,7 @@ The stores heading is a full-bleed `bg-brand` bar between the offers list and th
 
 - The bar is a sibling above the stores `PageFrame`, full bleed in the home canvas. The heading uses `displayBandClass`, left aligned in `max-w-6xl px-4`. Vertical padding is `py-5 md:py-7`.
 - Spanish wraps to two lines on a phone and sits on one line once the column is wide. English stays on one line.
-- Store cards stay `storeCardClass`. The location and wholesale links stay `textLinkClass`. The frame under the bar uses `pt-6 md:pt-8`.
+- Store cards stay `storeCardClass`. From `md` up the phone sits on the address row. Below `md` it sits under the hours and above the map. The location and wholesale links stay `textLinkClass`. The frame under the bar uses `pt-6 md:pt-8`.
 
 ## Leave alone
 

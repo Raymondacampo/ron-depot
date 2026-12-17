@@ -6,6 +6,7 @@ import { OffersBand } from "@/components/shop/offers-band";
 import { PageFrame } from "@/components/shop/page-frame";
 import { displayBandClass, displayLabelClass, storeCardClass, textLinkClass } from "@/components/shop/shop-styles";
 import { StoreMap } from "@/components/shop/store-map";
+import { StorePhone } from "@/components/shop/store-phone";
 import { CATEGORIES, OFFERS_SLUG, STORES } from "@/lib/catalog";
 import { Link } from "@/lib/i18n/navigation";
 import { listOfferProducts } from "@/server/catalog";
@@ -78,9 +79,16 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
             <div className="grid gap-4 md:grid-cols-2">
               {STORES.map((store) => (
                 <article key={store.slug} className={storeCardClass}>
-                  <h3 className={cn(displayLabelClass, "text-2xl")}>
-                    {store.address}
-                  </h3>
+                  <div className="flex items-center justify-between gap-3">
+                    <h3 className={cn(displayLabelClass, "min-w-0 text-2xl")}>
+                      {store.address}
+                    </h3>
+                    <StorePhone
+                      phone={store.phone}
+                      display={store.phoneDisplay}
+                      className="hidden md:inline-flex"
+                    />
+                  </div>
                   <ul className="mt-2 space-y-0.5 text-sm text-muted-foreground">
                     <li>
                       {hours("weekdays")}: {hours("weekdayHours")}
@@ -89,6 +97,11 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
                       {hours("sunday")}: {hours("sundayHours")}
                     </li>
                   </ul>
+                  <StorePhone
+                    phone={store.phone}
+                    display={store.phoneDisplay}
+                    className="mt-2 md:hidden"
+                  />
                   <div className="mt-4">
                     <StoreMap name={store.name} latitude={store.latitude} longitude={store.longitude} />
                   </div>

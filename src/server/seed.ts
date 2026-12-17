@@ -92,7 +92,13 @@ async function main() {
   for (const item of STORES) {
     await db
       .insert(store)
-      .values(item)
+      .values({
+        slug: item.slug,
+        name: item.name,
+        address: item.address,
+        city: item.city,
+        hours: item.hours,
+      })
       .onConflictDoUpdate({
         target: store.slug,
         set: {
