@@ -86,6 +86,15 @@
     "otros": "More to take home",
     "ofertas": "This week's prices at the warehouse"
   },
+  "Search": {
+    "label": "Search products",
+    "placeholder": "Search for a product",
+    "open": "Open search",
+    "close": "Close search",
+    "results": "Matching products",
+    "emptyHint": "Type a name, brand, or category.",
+    "noResults": "No products match “{query}”. Try another word."
+  },
   "Catalog": {
     "nav": "Categories",
     "empty": "This category does not have products yet.",

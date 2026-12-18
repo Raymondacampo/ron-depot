@@ -113,6 +113,7 @@ export const product = pgTable("product", {
   isActive: boolean("is_active").notNull().default(true),
   isOnOffer: boolean("is_on_offer").notNull().default(false),
   offersOnly: boolean("offers_only").notNull().default(false),
+  createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
 });
 
 export const productVariant = pgTable(

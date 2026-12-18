@@ -117,13 +117,17 @@ async function main() {
   const categories = await db.select().from(category);
   const categoryBySlug = new Map(categories.map((row) => [row.slug, row.id]));
 
-  for (const item of seedProducts) {
+  const seedEpoch = Date.UTC(2024, 0, 1);
+
+  for (const [index, item] of seedProducts.entries()) {
     const offersOnly = item.offersOnly ?? false;
     const categoryId = offersOnly ? null : categoryBySlug.get(item.category ?? "");
     if (!offersOnly && !categoryId) {
       console.info(`[rondepot] skipped ${item.slug}; category ${item.category} is not in the catalog`);
       continue;
     }
+
+    const createdAt = new Date(seedEpoch + index * 60_000);
 
     const [existing] = await db
       .select()
@@ -148,6 +152,7 @@ async function main() {
             isActive: true,
             isOnOffer: onOffer,
             offersOnly,
+            createdAt,
           })
           .returning({ id: product.id })
       )[0]?.id;
@@ -156,21 +161,28 @@ async function main() {
       throw new Error(`Could not save ${item.slug}`);
     }
 
-    if (existing && (onOffer || offersOnly)) {
+    if (existing) {
       await db
         .update(product)
         .set({
-          isOnOffer: true,
-          offersOnly,
-          categoryId: offersOnly ? null : existing.categoryId,
+          createdAt,
+          ...(onOffer || offersOnly
+            ? {
+                isOnOffer: true,
+                offersOnly,
+                categoryId: offersOnly ? null : existing.categoryId,
+              }
+            : {}),
         })
         .where(eq(product.id, existing.id));
 
-      for (const variant of item.variants) {
-        await db
-          .update(productVariant)
-          .set({ offerPriceCents: variant.offerPriceCents ?? null })
-          .where(and(eq(productVariant.productId, existing.id), eq(productVariant.sizeLabel, variant.sizeLabel)));
+      if (onOffer || offersOnly) {
+        for (const variant of item.variants) {
+          await db
+            .update(productVariant)
+            .set({ offerPriceCents: variant.offerPriceCents ?? null })
+            .where(and(eq(productVariant.productId, existing.id), eq(productVariant.sizeLabel, variant.sizeLabel)));
+        }
       }
     }
 

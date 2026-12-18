@@ -8,6 +8,7 @@ import { SiteHeader } from "@/components/layout/site-header";
 import { CartNotice } from "@/components/shop/cart-notice";
 import { CartProvider } from "@/components/shop/cart-provider";
 import { LoadingLabel } from "@/components/shop/loading-label";
+import { ProductSearchLoader } from "@/components/shop/product-search-loader";
 import { routing } from "@/lib/i18n/routing";
 
 export const instant = false;
@@ -49,6 +50,9 @@ export default async function LocaleLayout({
           <SiteFooter />
         </Suspense>
         <CartNotice />
+        <Suspense fallback={null}>
+          <ProductSearchLoader />
+        </Suspense>
       </CartProvider>
     </NextIntlClientProvider>
   );

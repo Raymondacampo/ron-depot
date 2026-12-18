@@ -137,7 +137,9 @@
 }
 
 html.menu-open,
-html.menu-open body {
+html.menu-open body,
+html.search-open,
+html.search-open body {
   overflow: hidden;
 }
 

@@ -70,6 +70,19 @@ export async function getAdminProduct(id: string) {
   });
 }
 
+export async function listSearchableProducts() {
+  return db.query.product.findMany({
+    where: eq(product.isActive, true),
+    with: {
+      category: true,
+      variants: {
+        where: eq(productVariant.isActive, true),
+        orderBy: [asc(productVariant.priceCents)],
+      },
+    },
+  });
+}
+
 export async function getCartVariants(variantIds: string[]) {
   if (variantIds.length === 0) {
     return [];

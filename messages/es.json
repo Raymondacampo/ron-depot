@@ -86,6 +86,15 @@
     "otros": "Más para llevar",
     "ofertas": "Precios de esta semana"
   },
+  "Search": {
+    "label": "Buscar productos",
+    "placeholder": "Busca un producto",
+    "open": "Abrir búsqueda",
+    "close": "Cerrar búsqueda",
+    "results": "Productos encontrados",
+    "emptyHint": "Escribe el nombre, la marca o la categoría.",
+    "noResults": "No hay productos para “{query}”. Prueba otra palabra."
+  },
   "Catalog": {
     "nav": "Categorías",
     "empty": "Esta categoría todavía no tiene productos.",
