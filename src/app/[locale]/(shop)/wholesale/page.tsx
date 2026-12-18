@@ -5,6 +5,7 @@ import { HoursList } from "@/components/shop/hours-list";
 import { PageFrame } from "@/components/shop/page-frame";
 import { displayLabelClass, introClass, pageTitleClass, storeCardClass, textLinkPrimaryClass } from "@/components/shop/shop-styles";
 import { StoreMap } from "@/components/shop/store-map";
+import { StorePhone } from "@/components/shop/store-phone";
 import { STORES } from "@/lib/catalog";
 
 export const instant = false;
@@ -24,14 +25,29 @@ export default async function WholesalePage({ params }: { params: Promise<{ loca
       <div className="grid gap-4 md:grid-cols-2">
         {STORES.map((store) => (
           <article key={store.slug} className={storeCardClass}>
-            <h2 className={cn(displayLabelClass, "text-2xl")}>
-              {store.address}
-            </h2>
+            <div className="flex items-center justify-between gap-3">
+              <h2 className={cn(displayLabelClass, "min-w-0 text-2xl")}>
+                {store.address}
+              </h2>
+              <StorePhone
+                phone={store.phone}
+                display={store.phoneDisplay}
+                className="hidden md:inline-flex"
+              />
+            </div>
             <p>{store.city}</p>
+            <div className="mt-4 md:hidden">
+              <HoursList />
+            </div>
+            <StorePhone
+              phone={store.phone}
+              display={store.phoneDisplay}
+              className="mt-2 md:hidden"
+            />
             <div className="mt-4">
               <StoreMap name={store.name} latitude={store.latitude} longitude={store.longitude} />
             </div>
-            <div className="mt-4">
+            <div className="mt-4 hidden md:block">
               <HoursList />
             </div>
           </article>
