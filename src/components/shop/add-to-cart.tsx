@@ -96,10 +96,14 @@ function AddButton({ disabled, label }: { disabled: boolean; label: string }) {
 
 export function AddToCart({
   description,
+  productName,
+  imageUrl,
   variants,
   initialSizeId,
 }: {
   description: string;
+  productName: string;
+  imageUrl: string;
   variants: VariantOption[];
   initialSizeId?: string;
 }) {
@@ -107,7 +111,6 @@ export function AddToCart({
   const cart = useCart();
   const [variantId, setVariantId] = useState(() => initialVariantId(variants, initialSizeId));
   const [quantity, setQuantity] = useState(1);
-  const [message, setMessage] = useState("");
   const selected = variants.find((variant) => variant.id === variantId) ?? variants[0];
   const unavailable = !selected || selected.stock <= 0;
   const max = selected?.stock ?? 0;
@@ -127,14 +130,15 @@ export function AddToCart({
       className="grid gap-5 md:gap-6"
       onSubmit={(event) => {
         event.preventDefault();
-        setMessage("");
         if (unavailable) {
           return;
         }
-        const added = cart.add(selected.id, quantity, selected.stock);
-        if (added) {
-          setMessage(t("added"));
-        }
+        cart.add(selected.id, quantity, selected.stock, {
+          productName,
+          imageUrl,
+          sizeLabel: selected.sizeLabel,
+          priceCents: selected.priceCents,
+        });
       }}
     >
       <p className="max-w-[70ch] text-base leading-relaxed text-muted-foreground">{description}</p>
@@ -168,7 +172,6 @@ export function AddToCart({
                   onChange={() => {
                     setVariantId(variant.id);
                     setQuantity(1);
-                    setMessage("");
                   }}
                 />
                 {onOffer ? (
@@ -210,11 +213,6 @@ export function AddToCart({
         </div>
       </div>
       <AddButton disabled={unavailable} label={actionLabel} />
-      {message ? (
-        <p role="status" className="text-sm">
-          {message}
-        </p>
-      ) : null}
     </form>
   );
 }

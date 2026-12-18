@@ -102,7 +102,6 @@
     "add": "Add to cart",
     "unavailable": "Unavailable",
     "remaining": "{count} left",
-    "added": "Added to your cart.",
     "offer": "Offer",
     "wasPrice": "Regular price {price}",
     "payOnPickup": "You pay when you pick it up."
@@ -117,7 +116,11 @@
     "checkout": "Order for pickup",
     "lineTotal": "Line total",
     "decrease": "Decrease quantity",
-    "increase": "Increase quantity"
+    "increase": "Increase quantity",
+    "addedNotice": "Added to cart",
+    "addedQuantity": "Quantity {count}",
+    "viewCart": "View cart",
+    "dismissNotice": "Dismiss"
   },
   "Checkout": {
     "title": "In-store pickup",

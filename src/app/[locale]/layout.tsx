@@ -5,6 +5,7 @@ import { Suspense } from "react";
 
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
+import { CartNotice } from "@/components/shop/cart-notice";
 import { CartProvider } from "@/components/shop/cart-provider";
 import { LoadingLabel } from "@/components/shop/loading-label";
 import { routing } from "@/lib/i18n/routing";
@@ -47,6 +48,7 @@ export default async function LocaleLayout({
         <Suspense fallback={<LoadingLabel />}>
           <SiteFooter />
         </Suspense>
+        <CartNotice />
       </CartProvider>
     </NextIntlClientProvider>
   );

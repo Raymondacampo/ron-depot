@@ -1,6 +1,6 @@
 "use client";
 
-import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
 
 import { CART_KEY } from "@/lib/catalog";
 
@@ -9,13 +9,27 @@ export type CartLine = {
   quantity: number;
 };
 
+export type AddNoticeDetails = {
+  productName: string;
+  imageUrl: string;
+  sizeLabel: string;
+  priceCents: number;
+};
+
+export type AddNotice = AddNoticeDetails & {
+  id: number;
+  quantity: number;
+};
+
 type CartContextValue = {
   lines: CartLine[];
   ready: boolean;
-  add: (variantId: string, quantity: number, stock: number) => boolean;
+  addNotice: AddNotice | null;
+  add: (variantId: string, quantity: number, stock: number, notice: AddNoticeDetails) => boolean;
   setQuantity: (variantId: string, quantity: number, stock: number) => void;
   remove: (variantId: string) => void;
   clear: () => void;
+  dismissAddNotice: () => void;
 };
 
 const CartContext = createContext<CartContextValue | null>(null);
@@ -50,6 +64,8 @@ function writeCart(lines: CartLine[]) {
 export function CartProvider({ children }: { children: React.ReactNode }) {
   const [lines, setLines] = useState<CartLine[]>([]);
   const [ready, setReady] = useState(false);
+  const [addNotice, setAddNotice] = useState<AddNotice | null>(null);
+  const addNoticeIdRef = useRef(0);
 
   useEffect(() => {
     setLines(readCart());
@@ -62,23 +78,41 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   const add = useCallback(
-    (variantId: string, quantity: number, stock: number) => {
+    (variantId: string, quantity: number, stock: number, notice: AddNoticeDetails) => {
       if (stock <= 0 || quantity < 1) {
         return false;
       }
       const current = readCart();
       const existing = current.find((line) => line.variantId === variantId);
-      const nextQuantity = Math.min(stock, (existing?.quantity ?? 0) + quantity);
+      const previousQuantity = existing?.quantity ?? 0;
+      const nextQuantity = Math.min(stock, previousQuantity + quantity);
+      const addedQuantity = nextQuantity - previousQuantity;
+      if (addedQuantity < 1) {
+        return false;
+      }
       const next = existing
         ? current.map((line) =>
             line.variantId === variantId ? { ...line, quantity: nextQuantity } : line,
           )
-        : [...current, { variantId, quantity: Math.min(stock, quantity) }];
+        : [...current, { variantId, quantity: nextQuantity }];
       commit(next);
+      addNoticeIdRef.current += 1;
+      setAddNotice({
+        id: addNoticeIdRef.current,
+        quantity: addedQuantity,
+        productName: notice.productName,
+        imageUrl: notice.imageUrl,
+        sizeLabel: notice.sizeLabel,
+        priceCents: notice.priceCents,
+      });
       return true;
     },
     [commit],
   );
+
+  const dismissAddNotice = useCallback(() => {
+    setAddNotice(null);
+  }, []);
 
   const setQuantity = useCallback(
     (variantId: string, quantity: number, stock: number) => {
@@ -108,8 +142,8 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
   }, [commit]);
 
   const value = useMemo(
-    () => ({ lines, ready, add, setQuantity, remove, clear }),
-    [lines, ready, add, setQuantity, remove, clear],
+    () => ({ lines, ready, addNotice, add, setQuantity, remove, clear, dismissAddNotice }),
+    [lines, ready, addNotice, add, setQuantity, remove, clear, dismissAddNotice],
   );
 
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>;

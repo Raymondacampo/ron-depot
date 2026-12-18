@@ -42,6 +42,8 @@ async function ProductDetails({ slug, size }: { slug: string; size?: string }) {
           <h1 className={displayProductClass}>{product.name}</h1>
           <AddToCart
             description={description}
+            productName={product.name}
+            imageUrl={product.imageUrl}
             initialSizeId={initialSizeId}
             variants={product.variants.map((variant) => {
               const price = resolvePrice(product.isOnOffer, variant.priceCents, variant.offerPriceCents);

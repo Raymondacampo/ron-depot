@@ -145,6 +145,18 @@ The stores heading is a full-bleed `bg-brand` bar between the offers list and th
 - Spanish wraps to two lines on a phone and sits on one line once the column is wide. English stays on one line.
 - Store cards stay `storeCardClass`. The location and wholesale links stay `textLinkClass`. The frame under the bar uses `pt-6 md:pt-8`.
 
+## Add to cart notice
+
+A successful add shows a confirmation. Remove, quantity changes, and clearing the cart after an order stay silent. The header cart count remains the lasting proof after the notice leaves.
+
+- Below `md`, the notice is a full-bleed bottom sheet: `bg-card`, flush with the bottom edge including `safe-area-inset-bottom`. Inner content sits in `max-w-6xl` with `px-4`. The product row stacks above the action.
+- From `md` up, the notice is a hug-content card in the top-right: `bg-card`, `rounded-2xl`, hairline `border-border`, and a soft shadow. Width follows the product row and View cart pill, capped near `24rem`. It sits `right-4`, 12px below the site header while that header is on screen, and `top-4` after the header scrolls away, so it never covers the cart icon. Inner layout stays stacked.
+- Copy is `Added to cart` / `Agregado al carrito`, Geist `text-base font-medium`, with a primary `Check`. The product row shows the image, Geist product name, size, `Quantity {count}` / `Cantidad {count}` for this add, and the size price. Dismiss is a 44px close control.
+- `View cart` / `Ver carrito` is a quiet pill to `/cart`, with a cart icon and the same brand-red count badge as the header. The accessible name includes the cart count.
+- One notice at a time. A second add replaces it and restarts a 6 second timer. The timer pauses while the pointer is over the notice or focus is inside it. The notice leaves on View cart, dismiss, timeout, or arrival at `/cart`.
+- Phone entrance is a 200ms slide up from below the viewport. Desktop entrance is a 200ms slide in from the right. Under `prefers-reduced-motion`, the notice appears with no movement.
+- The product page does not keep a second added line under the commit button.
+
 ## Leave alone
 
 - Admin routes under `src/app/[locale]/admin`.

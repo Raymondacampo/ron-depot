@@ -181,6 +181,24 @@ html.menu-open body {
   }
 }
 
+@keyframes cart-notice-in {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes cart-notice-in-desktop {
+  from {
+    transform: translateX(calc(100% + 1rem));
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .price-in {
     animation: price-in 180ms ease-out;
@@ -190,5 +208,14 @@ html.menu-open body {
   }
   .qty-exit {
     animation: qty-exit 180ms ease-out forwards;
+  }
+  .cart-notice-in {
+    animation: cart-notice-in 200ms ease-out;
+  }
+}
+
+@media (min-width: 768px) and (prefers-reduced-motion: no-preference) {
+  .cart-notice-in {
+    animation: cart-notice-in-desktop 200ms ease-out;
   }
 }

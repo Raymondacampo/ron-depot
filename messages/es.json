@@ -102,7 +102,6 @@
     "add": "Agregar al carrito",
     "unavailable": "No disponible",
     "remaining": "Quedan {count}",
-    "added": "Listo, ya está en tu carrito.",
     "offer": "Oferta",
     "wasPrice": "Precio regular {price}",
     "payOnPickup": "Lo pagas al recogerlo."
@@ -117,7 +116,11 @@
     "checkout": "Pedir para recoger",
     "lineTotal": "Total de la línea",
     "decrease": "Bajar cantidad",
-    "increase": "Subir cantidad"
+    "increase": "Subir cantidad",
+    "addedNotice": "Agregado al carrito",
+    "addedQuantity": "Cantidad {count}",
+    "viewCart": "Ver carrito",
+    "dismissNotice": "Cerrar"
   },
   "Checkout": {
     "title": "Recoger en tienda",
