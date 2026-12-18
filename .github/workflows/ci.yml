@@ -10,9 +10,23 @@ jobs:
   ci:
     name: lint-typecheck-build
     runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: rondepot
+          POSTGRES_PASSWORD: rondepot
+          POSTGRES_DB: rondepot
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U rondepot -d rondepot"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
     env:
-      DATABASE_URL: ${{ secrets.DATABASE_URL }}
-      BETTER_AUTH_SECRET: ${{ secrets.BETTER_AUTH_SECRET }}
+      DATABASE_URL: postgresql://rondepot:rondepot@localhost:5432/rondepot
+      BETTER_AUTH_SECRET: ci-build-secret-not-for-production-use
     steps:
       - uses: actions/checkout@v5
       - uses: pnpm/action-setup@v4
@@ -23,4 +37,5 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm lint
       - run: pnpm typecheck
+      - run: pnpm db:migrate
       - run: pnpm build
