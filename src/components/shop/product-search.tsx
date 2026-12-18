@@ -275,8 +275,10 @@ export function ProductSearch({
         <div
           ref={fieldRef}
           className={cn(
-            "flex h-12 items-center rounded-full border border-border bg-card text-foreground shadow-[0_8px_20px_rgb(1_6_44_/_0.12)] transition-[width] duration-300 ease-out motion-reduce:transition-none",
-            desktopActive ? "w-full px-3" : "w-max px-3",
+            "flex h-12 items-center border border-border bg-card text-foreground shadow-[0_8px_20px_rgb(1_6_44_/_0.12)]",
+            desktopActive
+              ? "w-full rounded-t-2xl rounded-b-none px-3 transition-[width] duration-300 ease-out motion-reduce:transition-none"
+              : "w-max cursor-pointer rounded-full px-3 transition-[transform,box-shadow] duration-200 ease-out hover:-translate-y-0.5 hover:shadow-lg motion-reduce:transition-none motion-reduce:hover:translate-y-0",
           )}
         >
           {desktopActive ? (
@@ -298,7 +300,7 @@ export function ProductSearch({
           ) : (
             <button
               type="button"
-              className="flex h-11 items-center gap-2 rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+              className="flex h-11 cursor-pointer items-center gap-2 rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
               aria-label={t("label")}
               onClick={() => setDesktopActive(true)}
             >
@@ -310,11 +312,11 @@ export function ProductSearch({
         <div
           className={cn(
             "grid transition-[grid-template-rows] duration-300 ease-out motion-reduce:transition-none",
-            desktopActive ? "mt-2 w-full grid-rows-[1fr]" : "w-0 grid-rows-[0fr]",
+            desktopActive ? "w-full grid-rows-[1fr]" : "w-0 grid-rows-[0fr]",
           )}
         >
           <div className="min-h-0 overflow-hidden">
-            <div className="max-h-[min(24rem,50vh)] overflow-y-auto rounded-2xl border border-border bg-card p-2 shadow-[0_10px_28px_rgb(1_6_44_/_0.12)]">
+            <div className="h-[min(24rem,50vh)] overflow-y-auto rounded-b-2xl rounded-t-none border border-t-0 border-border bg-card px-2 pt-2 pb-2 shadow-[0_10px_28px_rgb(1_6_44_/_0.12)]">
               {desktopActive ? resultBody : null}
             </div>
           </div>
@@ -322,27 +324,29 @@ export function ProductSearch({
       </div>
 
       {overlayOpen ? null : (
-        <div className="fixed right-4 z-40 md:hidden" style={{ top: mobileTop }}>
-          {mobileExpanded ? (
-            <button
-              type="button"
-              className="flex h-12 max-w-[calc(100vw-2rem)] items-center gap-2 rounded-full border border-border bg-card px-3 text-foreground shadow-[0_8px_20px_rgb(1_6_44_/_0.12)] transition-[width,opacity] duration-300 ease-out focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring motion-reduce:transition-none"
-              aria-label={t("label")}
-              onClick={openOverlay}
+        <div className="fixed left-4 z-40 md:hidden" style={{ top: mobileTop }}>
+          <button
+            type="button"
+            className={cn(
+              "inline-flex h-12 max-w-[calc(100vw-2rem)] items-center overflow-hidden rounded-full border border-border bg-card text-foreground shadow-[0_8px_20px_rgb(1_6_44_/_0.12)] transition-[padding] duration-300 ease-out focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring motion-reduce:transition-none",
+              mobileExpanded ? "px-3" : "justify-center px-3.5",
+            )}
+            aria-label={mobileExpanded ? t("label") : t("open")}
+            onClick={mobileExpanded ? openOverlay : () => setMobileExpanded(true)}
+          >
+            <Search aria-hidden="true" className="size-5 shrink-0 text-stage" />
+            <span
+              aria-hidden={!mobileExpanded}
+              className={cn(
+                "overflow-hidden whitespace-nowrap transition-[max-width,opacity,margin] duration-300 ease-out motion-reduce:transition-none",
+                mobileExpanded
+                  ? "ml-2 max-w-[calc(100vw-5.5rem)] opacity-100"
+                  : "ml-0 max-w-0 opacity-0",
+              )}
             >
-              <Search aria-hidden="true" className="size-5 shrink-0 text-stage" />
-              <span className="truncate pr-1 text-base text-muted-foreground">{t("placeholder")}</span>
-            </button>
-          ) : (
-            <button
-              type="button"
-              className="inline-flex size-12 items-center justify-center rounded-full border border-border bg-card text-stage shadow-[0_8px_20px_rgb(1_6_44_/_0.12)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
-              aria-label={t("open")}
-              onClick={() => setMobileExpanded(true)}
-            >
-              <Search aria-hidden="true" className="size-5" />
-            </button>
-          )}
+              <span className="block truncate pr-1 text-base text-muted-foreground">{t("placeholder")}</span>
+            </span>
+          </button>
         </div>
       )}
 
