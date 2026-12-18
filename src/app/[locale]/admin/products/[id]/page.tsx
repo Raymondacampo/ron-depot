@@ -4,7 +4,7 @@ import { Suspense } from "react";
 
 import { ImageForm } from "@/components/admin/image-form";
 import { ProductForm } from "@/components/admin/product-form";
-import { LoadingLabel } from "@/components/shop/loading-label";
+import { LoadingScreen } from "@/components/shop/loading-screen";
 import { getAdminProduct } from "@/server/catalog";
 
 export const instant = false;
@@ -54,7 +54,7 @@ export default async function EditProductPage({
   const { locale, id } = await params;
   setRequestLocale(locale);
   return (
-    <Suspense fallback={<div className="px-4 py-8"><LoadingLabel /></div>}>
+    <Suspense fallback={<LoadingScreen />}>
       <Editor id={id} />
     </Suspense>
   );

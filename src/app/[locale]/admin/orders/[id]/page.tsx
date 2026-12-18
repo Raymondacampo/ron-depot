@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 
 import { Button } from "@/components/ui/button";
-import { LoadingLabel } from "@/components/shop/loading-label";
+import { LoadingScreen } from "@/components/shop/loading-screen";
 import { OrderSummary } from "@/components/shop/order-summary";
 import { getOrderForUser } from "@/server/orders";
 import { updateOrderStatusAction } from "@/server/actions";
@@ -65,7 +65,7 @@ export default async function AdminOrderPage({
   const { locale, id } = await params;
   setRequestLocale(locale);
   return (
-    <Suspense fallback={<div className="px-4 py-8"><LoadingLabel /></div>}>
+    <Suspense fallback={<LoadingScreen />}>
       <OrderEditor id={id} locale={locale} />
     </Suspense>
   );

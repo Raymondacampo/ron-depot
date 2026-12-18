@@ -1,6 +1,6 @@
 # Page dependency trees
 
-Shared chrome on every page below comes from `src/app/[locale]/layout.tsx`:
+Shared chrome on every page below comes from `src/app/[locale]/layout.tsx`. Wholesale keeps only the logo header.
 
 - `src/components/layout/site-header.tsx`
   - `src/components/layout/account-menu.tsx`
@@ -41,10 +41,14 @@ Dependencies:
 
 ## /wholesale
 Entry: `src/app/[locale]/(shop)/wholesale/page.tsx`
+Chrome: logo-only header from `src/components/layout/shop-chrome.tsx`. Footer, cart notice, and product search stay off.
 Dependencies:
-- `src/components/shop/hours-list.tsx`
-- `src/components/shop/store-map.tsx`
-- `src/lib/catalog.ts`
+- `src/components/shop/wholesale-admin-sign-in.tsx`
+  - `src/components/ui/button.tsx`
+  - `src/components/ui/input.tsx`
+  - `src/components/ui/label.tsx`
+
+Renders a fake admin-panel sign-in. The form does not authenticate.
 
 ## /catalog/[category]
 Entry: `src/app/[locale]/(shop)/(gated)/catalog/[category]/page.tsx`

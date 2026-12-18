@@ -2,7 +2,7 @@ import { setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 
-import { LoadingLabel } from "@/components/shop/loading-label";
+import { LoadingScreen } from "@/components/shop/loading-screen";
 import { PageFrame } from "@/components/shop/page-frame";
 import { OrderSummary } from "@/components/shop/order-summary";
 import { getCurrentSession } from "@/lib/auth/session";
@@ -37,7 +37,7 @@ export default async function AccountOrderPage({
   setRequestLocale(locale);
 
   return (
-    <Suspense fallback={<PageFrame><LoadingLabel /></PageFrame>}>
+    <Suspense fallback={<LoadingScreen />}>
       <Detail id={id} locale={locale} />
     </Suspense>
   );

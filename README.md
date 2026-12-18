@@ -45,7 +45,7 @@ Keep the product and the headline in the middle. The frame crops the edges, and 
 
 ## Walkthrough
 
-1. A fresh seed shows about 24 fictional products across all ten categories, including sizes with zero stock.
+1. A fresh seed shows 64 products across the eight shop categories, with placeholder images and a few sizes on offer.
 2. Spanish is the default. Switching to English translates the interface and the product descriptions, and keeps the rest of the route.
 3. Choosing “Soy menor de 18” blocks the catalog. Choosing “Tengo 18 años o más” is remembered and allows browsing.
 4. Add a size before signing in, change the quantity, and confirm an unavailable size cannot be added.

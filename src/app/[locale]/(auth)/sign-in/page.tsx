@@ -3,7 +3,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Suspense } from "react";
 
 import { SignInForm } from "@/components/shop/auth-forms";
-import { LoadingLabel } from "@/components/shop/loading-label";
+import { LoadingScreen } from "@/components/shop/loading-screen";
 import { PageFrame } from "@/components/shop/page-frame";
 import { pageTitleClass } from "@/components/shop/shop-styles";
 import { safeInternalPath } from "@/lib/paths";
@@ -32,7 +32,7 @@ export default async function SignInPage({
   setRequestLocale(locale);
 
   return (
-    <Suspense fallback={<PageFrame width="form"><LoadingLabel /></PageFrame>}>
+    <Suspense fallback={<LoadingScreen />}>
       <SignIn nextPath={safeInternalPath(query.next, "/account/orders")} />
     </Suspense>
   );

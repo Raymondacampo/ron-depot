@@ -3,7 +3,7 @@ import { getLocale } from "next-intl/server";
 import { Suspense } from "react";
 
 import { AgeGate } from "@/components/shop/age-gate";
-import { LoadingLabel } from "@/components/shop/loading-label";
+import { LoadingScreen } from "@/components/shop/loading-screen";
 import { AGE_COOKIE } from "@/lib/catalog";
 import { redirectTo } from "@/lib/redirect";
 
@@ -20,13 +20,7 @@ async function AgeBoundary({ children }: { children: React.ReactNode }) {
 
 export default function GatedLayout({ children }: { children: React.ReactNode }) {
   return (
-    <Suspense
-      fallback={
-        <div className="mx-auto w-full max-w-6xl px-4 py-8">
-          <LoadingLabel />
-        </div>
-      }
-    >
+    <Suspense fallback={<LoadingScreen />}>
       <AgeBoundary>{children}</AgeBoundary>
     </Suspense>
   );

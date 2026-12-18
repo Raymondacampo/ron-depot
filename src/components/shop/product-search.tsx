@@ -80,7 +80,11 @@ export function ProductSearch({
   const [expandedWidth, setExpandedWidth] = useState(DESKTOP_EXPANDED_PX);
   const [query, setQuery] = useState("");
 
-  const hidden = pathname.startsWith("/admin") || pathname.startsWith("/age-restricted");
+  const hidden =
+    pathname.startsWith("/admin") ||
+    pathname.startsWith("/age-restricted") ||
+    pathname === "/wholesale" ||
+    pathname.startsWith("/wholesale/");
 
   const results = useMemo(
     () =>

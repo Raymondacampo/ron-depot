@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 
 import { AddToCart } from "@/components/shop/add-to-cart";
-import { LoadingLabel } from "@/components/shop/loading-label";
+import { LoadingScreen } from "@/components/shop/loading-screen";
 import { PageFrame } from "@/components/shop/page-frame";
 import { displayProductClass } from "@/components/shop/shop-styles";
 import { resolvePrice } from "@/lib/money";
@@ -73,13 +73,7 @@ export default async function ProductPage({
   setRequestLocale(locale);
 
   return (
-    <Suspense
-      fallback={
-        <PageFrame canvas>
-          <LoadingLabel />
-        </PageFrame>
-      }
-    >
+    <Suspense fallback={<LoadingScreen />}>
       <ProductDetails slug={slug} size={size} />
     </Suspense>
   );

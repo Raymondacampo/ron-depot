@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 
 import { ClearCart } from "@/components/shop/clear-cart";
-import { LoadingLabel } from "@/components/shop/loading-label";
+import { LoadingScreen } from "@/components/shop/loading-screen";
 import { PageFrame } from "@/components/shop/page-frame";
 import { OrderSummary } from "@/components/shop/order-summary";
 import { getCurrentSession } from "@/lib/auth/session";
@@ -53,13 +53,7 @@ export default async function ConfirmationPage({
   setRequestLocale(locale);
 
   return (
-    <Suspense
-      fallback={
-        <PageFrame>
-          <LoadingLabel />
-        </PageFrame>
-      }
-    >
+    <Suspense fallback={<LoadingScreen />}>
       <Confirmation id={id} locale={locale} placed={placed === "1"} />
     </Suspense>
   );

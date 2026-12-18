@@ -2,7 +2,7 @@ import { cn } from "cn";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Suspense } from "react";
 
-import { LoadingLabel } from "@/components/shop/loading-label";
+import { LoadingScreen } from "@/components/shop/loading-screen";
 import { PageFrame } from "@/components/shop/page-frame";
 import { pageTitleClass, panelClass, textLinkPrimaryClass } from "@/components/shop/shop-styles";
 import { getCurrentSession } from "@/lib/auth/session";
@@ -73,7 +73,7 @@ export default async function AccountOrdersPage({
   setRequestLocale(locale);
 
   return (
-    <Suspense fallback={<PageFrame><LoadingLabel /></PageFrame>}>
+    <Suspense fallback={<LoadingScreen />}>
       <OrdersList locale={locale} />
     </Suspense>
   );

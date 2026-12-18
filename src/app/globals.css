@@ -136,10 +136,17 @@
   }
 }
 
+html.boot-loading,
+html.boot-loading body {
+  background-color: var(--stage);
+}
+
 html.menu-open,
 html.menu-open body,
 html.search-open,
-html.search-open body {
+html.search-open body,
+html:has([data-loading-screen]),
+html:has([data-loading-screen]) body {
   overflow: hidden;
 }
 
@@ -201,6 +208,25 @@ html.search-open body {
   }
 }
 
+@keyframes loading-wheel {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.loading-wheel {
+  width: 2rem;
+  height: 2rem;
+  border-radius: 9999px;
+  border: 2px solid rgb(255 255 255 / 28%);
+  border-top-color: var(--brand);
+}
+
+.loading-screen-fade {
+  opacity: 0;
+  pointer-events: none;
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .price-in {
     animation: price-in 180ms ease-out;
@@ -213,6 +239,12 @@ html.search-open body {
   }
   .cart-notice-in {
     animation: cart-notice-in 200ms ease-out;
+  }
+  .loading-wheel {
+    animation: loading-wheel 700ms linear infinite;
+  }
+  .loading-screen-fade {
+    transition: opacity 200ms ease-out;
   }
 }
 

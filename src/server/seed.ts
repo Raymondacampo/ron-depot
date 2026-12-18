@@ -2,7 +2,7 @@ import { mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
 
 import { hashPassword } from "better-auth/crypto";
-import { and, eq } from "drizzle-orm";
+import { and, eq, notInArray } from "drizzle-orm";
 
 import { CATEGORIES, STORES } from "@/lib/catalog";
 import { db } from "@/lib/db/client";
@@ -24,13 +24,14 @@ const colors: Record<string, string> = {
 
 function placeholderSvg(title: string, color: string) {
   const safe = title.replace(/[<>&"]/g, "");
+  const fontSize = safe.length > 22 ? 16 : 22;
   return `<?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 520" role="img">
   <rect width="400" height="520" fill="#F6F7F9"/>
   <rect x="24" y="24" width="352" height="472" rx="16" fill="#FFFFFF" stroke="#E2E5EA"/>
   <rect x="168" y="56" width="64" height="34" rx="6" fill="${color}"/>
   <path d="M158 96h84l16 46v230c0 28-26 48-58 48s-58-20-58-48V142z" fill="${color}"/>
-  <text x="200" y="470" text-anchor="middle" font-family="sans-serif" font-size="22" fill="#12141A">${safe}</text>
+  <text x="200" y="470" text-anchor="middle" font-family="sans-serif" font-size="${fontSize}" fill="#12141A">${safe}</text>
 </svg>`;
 }
 
@@ -136,6 +137,7 @@ async function main() {
       .limit(1);
 
     const onOffer = item.isOnOffer ?? false;
+    const imageUrl = `/placeholders/${item.slug}.svg`;
     const productId =
       existing?.id ??
       (
@@ -148,7 +150,7 @@ async function main() {
             name: item.name,
             descriptionEs: item.descriptionEs,
             descriptionEn: item.descriptionEn,
-            imageUrl: `/placeholders/${item.slug}.svg`,
+            imageUrl,
             isActive: true,
             isOnOffer: onOffer,
             offersOnly,
@@ -165,39 +167,67 @@ async function main() {
       await db
         .update(product)
         .set({
+          categoryId,
+          brand: item.brand,
+          name: item.name,
+          descriptionEs: item.descriptionEs,
+          descriptionEn: item.descriptionEn,
+          imageUrl,
+          isActive: true,
+          isOnOffer: onOffer,
+          offersOnly,
           createdAt,
-          ...(onOffer || offersOnly
-            ? {
-                isOnOffer: true,
-                offersOnly,
-                categoryId: offersOnly ? null : existing.categoryId,
-              }
-            : {}),
         })
         .where(eq(product.id, existing.id));
-
-      if (onOffer || offersOnly) {
-        for (const variant of item.variants) {
-          await db
-            .update(productVariant)
-            .set({ offerPriceCents: variant.offerPriceCents ?? null })
-            .where(and(eq(productVariant.productId, existing.id), eq(productVariant.sizeLabel, variant.sizeLabel)));
-        }
-      }
     }
 
-    if (!existing) {
-      await db.insert(productVariant).values(
-        item.variants.map((variant) => ({
+    const existingVariants = await db
+      .select()
+      .from(productVariant)
+      .where(eq(productVariant.productId, productId));
+    const variantBySize = new Map(existingVariants.map((variant) => [variant.sizeLabel, variant]));
+    const seedSizes = new Set(item.variants.map((variant) => variant.sizeLabel));
+
+    for (const variant of item.variants) {
+      const current = variantBySize.get(variant.sizeLabel);
+      if (current) {
+        await db
+          .update(productVariant)
+          .set({
+            priceCents: variant.priceCents,
+            offerPriceCents: variant.offerPriceCents ?? null,
+            stock: variant.stock,
+            isActive: true,
+          })
+          .where(eq(productVariant.id, current.id));
+      } else {
+        await db.insert(productVariant).values({
           productId,
           sizeLabel: variant.sizeLabel,
           priceCents: variant.priceCents,
           offerPriceCents: variant.offerPriceCents ?? null,
           stock: variant.stock,
           isActive: true,
-        })),
-      );
+        });
+      }
     }
+
+    for (const variant of existingVariants) {
+      if (!seedSizes.has(variant.sizeLabel) && variant.isActive) {
+        await db.update(productVariant).set({ isActive: false }).where(eq(productVariant.id, variant.id));
+      }
+    }
+  }
+
+  const seedSlugs = seedProducts.map((item) => item.slug);
+  const staleProducts = await db
+    .select({ id: product.id })
+    .from(product)
+    .where(notInArray(product.slug, seedSlugs));
+
+  for (const stale of staleProducts) {
+    await db.update(product).set({ isActive: false, isOnOffer: false }).where(eq(product.id, stale.id));
+    await db.update(productVariant).set({ isActive: false }).where(eq(productVariant.productId, stale.id));
   }
 
   await seedAdmin();

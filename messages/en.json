@@ -178,10 +178,11 @@
     "ribbon": "Pick up at either store"
   },
   "Wholesale": {
-    "title": "Cash & Carry for businesses",
-    "lead": "Cash & Carry is for businesses. Wholesale prices are not published online.",
-    "visit": "Visit either store. The team will help you at the warehouse.",
-    "instagram": "Ron Depot on Instagram"
+    "title": "Admin panel",
+    "lead": "Staff sign-in for the warehouse.",
+    "email": "Email",
+    "password": "Password",
+    "submit": "Sign in"
   },
   "Auth": {
     "signInTitle": "Sign in",

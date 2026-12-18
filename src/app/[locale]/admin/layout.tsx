@@ -1,7 +1,7 @@
 import { getLocale, getTranslations } from "next-intl/server";
 import { Suspense } from "react";
 
-import { LoadingLabel } from "@/components/shop/loading-label";
+import { LoadingScreen } from "@/components/shop/loading-screen";
 import { getCurrentSession } from "@/lib/auth/session";
 import { Link } from "@/lib/i18n/navigation";
 import { redirectTo } from "@/lib/redirect";
@@ -37,7 +37,7 @@ async function AdminGuard({ children }: { children: React.ReactNode }) {
 
 export default function AdminLayout({ children }: { children: React.ReactNode }) {
   return (
-    <Suspense fallback={<div className="mx-auto max-w-6xl px-4 py-8"><LoadingLabel /></div>}>
+    <Suspense fallback={<LoadingScreen />}>
       <AdminGuard>{children}</AdminGuard>
     </Suspense>
   );

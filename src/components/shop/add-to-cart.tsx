@@ -1,11 +1,12 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
 import { ShoppingCart } from "lucide-react";
 import { useTranslations } from "next-intl";
 
 import { useCart } from "@/components/shop/cart-provider";
 import { quantityDecreaseClass, quantityGroupClass, quantityIncreaseClass } from "@/components/shop/shop-styles";
+import { SlidingQuantity } from "@/components/shop/sliding-quantity";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { formatDop } from "@/lib/money";
@@ -23,38 +24,6 @@ function initialVariantId(variants: VariantOption[], preferredId?: string) {
     ? variants.find((variant) => variant.id === preferredId && variant.stock > 0)
     : undefined;
   return (preferred ?? variants.find((variant) => variant.stock > 0) ?? variants[0])?.id ?? "";
-}
-
-function SlidingQuantity({ value }: { value: number }) {
-  const previous = useRef(value);
-  const [outgoing, setOutgoing] = useState<number | null>(null);
-
-  useEffect(() => {
-    if (previous.current === value) {
-      return;
-    }
-    const leaving = previous.current;
-    previous.current = value;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      return;
-    }
-    setOutgoing(leaving);
-    const timeout = window.setTimeout(() => setOutgoing(null), 200);
-    return () => window.clearTimeout(timeout);
-  }, [value]);
-
-  return (
-    <span className="relative inline-flex h-6 min-w-11 items-center justify-center overflow-hidden px-1">
-      <span key={value} className="qty-enter tabular-nums">
-        {value}
-      </span>
-      {outgoing !== null ? (
-        <span aria-hidden="true" className="qty-exit absolute inset-0 flex items-center justify-center tabular-nums">
-          {outgoing}
-        </span>
-      ) : null}
-    </span>
-  );
 }
 
 function PriceFigure({

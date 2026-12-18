@@ -5,7 +5,7 @@ import { Suspense } from "react";
 
 import { CatalogNav } from "@/components/shop/catalog-nav";
 import { ProductCard } from "@/components/shop/product-card";
-import { LoadingLabel } from "@/components/shop/loading-label";
+import { LoadingScreen } from "@/components/shop/loading-screen";
 import { PageFrame } from "@/components/shop/page-frame";
 import { displayBannerClass, displayRibbonClass, panelClass } from "@/components/shop/shop-styles";
 import { cn } from "cn";
@@ -188,13 +188,7 @@ export default async function CatalogPage({
   setRequestLocale(locale);
 
   return (
-    <Suspense
-      fallback={
-        <PageFrame canvas>
-          <LoadingLabel />
-        </PageFrame>
-      }
-    >
+    <Suspense fallback={<LoadingScreen />}>
       <CatalogResults category={category} />
     </Suspense>
   );

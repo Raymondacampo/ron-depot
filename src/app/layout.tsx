@@ -30,8 +30,11 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   const lang = localeHeader === "en" ? "en" : "es";
 
   return (
-    <html lang={lang} className={`${geistSans.variable} ${anton.variable} h-full antialiased`}>
+    <html lang={lang} className={`${geistSans.variable} ${anton.variable} boot-loading h-full antialiased`}>
       <body className="flex min-h-full flex-col bg-background font-sans text-foreground">
+        <noscript>
+          <style>{`[data-boot-loader]{display:none!important}html.boot-loading,html.boot-loading body{background-color:var(--background)}`}</style>
+        </noscript>
         {children}
       </body>
     </html>

@@ -3,7 +3,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Suspense } from "react";
 
 import { ResetPasswordForm } from "@/components/shop/auth-forms";
-import { LoadingLabel } from "@/components/shop/loading-label";
+import { LoadingScreen } from "@/components/shop/loading-screen";
 import { PageFrame } from "@/components/shop/page-frame";
 import { pageTitleClass } from "@/components/shop/shop-styles";
 
@@ -31,7 +31,7 @@ export default async function ResetPasswordPage({
   setRequestLocale(locale);
 
   return (
-    <Suspense fallback={<PageFrame width="form"><LoadingLabel /></PageFrame>}>
+    <Suspense fallback={<LoadingScreen />}>
       <Reset token={query.error ? "" : (query.token ?? "")} />
     </Suspense>
   );

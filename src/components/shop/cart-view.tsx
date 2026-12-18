@@ -12,6 +12,7 @@ import {
   quantityIncreaseClass,
   textLinkPrimaryClass,
 } from "@/components/shop/shop-styles";
+import { SlidingQuantity } from "@/components/shop/sliding-quantity";
 import { buttonVariants } from "@/components/ui/button";
 import { Link } from "@/lib/i18n/navigation";
 import { formatDop } from "@/lib/money";
@@ -29,14 +30,15 @@ export function CartView() {
   const cart = useCart();
   const [rows, setRows] = useState<Snapshot[]>([]);
   const [loading, setLoading] = useState(true);
+  const variantIdsKey = cart.lines.map((line) => line.variantId).join(",");
 
   useEffect(() => {
     if (!cart.ready) {
       return;
     }
     let cancelled = false;
-    setLoading(true);
-    void getCartSnapshot(cart.lines.map((line) => line.variantId)).then((snapshot) => {
+    const variantIds = variantIdsKey.length === 0 ? [] : variantIdsKey.split(",");
+    void getCartSnapshot(variantIds).then((snapshot) => {
       if (!cancelled) {
         setRows(snapshot);
         setLoading(false);
@@ -45,7 +47,7 @@ export function CartView() {
     return () => {
       cancelled = true;
     };
-  }, [cart.lines, cart.ready]);
+  }, [variantIdsKey, cart.ready]);
 
   if (!cart.ready || loading) {
     return <p className="text-muted-foreground">{states("loading")}</p>;
@@ -113,8 +115,8 @@ export function CartView() {
                   >
                     −
                   </button>
-                  <span className="inline-flex min-w-6 items-center justify-center tabular-nums" aria-live="polite">
-                    {unavailable ? 0 : quantity}
+                  <span aria-live="polite">
+                    <SlidingQuantity value={unavailable ? 0 : quantity} />
                   </span>
                   <button
                     type="button"

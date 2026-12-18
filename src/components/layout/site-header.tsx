@@ -7,6 +7,7 @@ import { DrinksMenu } from "@/components/layout/drinks-menu";
 import { LocaleSwitcher } from "@/components/layout/locale-switcher";
 import { MobileNav } from "@/components/layout/mobile-nav";
 import { headerItemClass } from "@/components/layout/nav-styles";
+import { SiteLogo } from "@/components/layout/site-logo";
 import { Link } from "@/lib/i18n/navigation";
 
 export async function SiteHeader() {
@@ -15,19 +16,7 @@ export async function SiteHeader() {
   return (
     <header data-site-header className="relative top-0 z-40 border-b border-white/10 bg-stage text-white">
       <div className="mx-auto flex w-full max-w-6xl flex-nowrap items-center gap-x-2 px-4 py-2.5 sm:gap-x-3 md:flex-wrap md:gap-y-1">
-        <Link
-          href="/"
-          aria-label="Ron Depot Cash & Carry"
-          className="mr-auto flex min-h-11 min-w-0 shrink items-center rounded-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-        >
-          <img
-            src="/brand/logo.jpg"
-            alt=""
-            width={798}
-            height={231}
-            className="h-10 w-auto max-w-[min(100%,11.5rem)] sm:h-14 sm:max-w-none"
-          />
-        </Link>
+        <SiteLogo />
         <nav className="hidden items-center gap-1 md:flex" aria-label={t("home")}>
           <DrinksMenu />
           <Link href="/location" className={headerItemClass}>

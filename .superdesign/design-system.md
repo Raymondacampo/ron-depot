@@ -8,7 +8,7 @@ Ron Depot is a cash-and-carry drinks warehouse in Santo Domingo. Customers brows
 
 Key pages: home, category catalog, product, cart, checkout, location, wholesale, account orders, sign-in.
 
-The home page is a promo carousel, then an eight-category grid, then a brand-red stores band, then two store cards with hours and maps. The header and footer stay on every page.
+The home page is a promo carousel, then an eight-category grid, then a brand-red stores band, then two store cards with hours and maps. The header and footer stay on every page except wholesale, which keeps only the logo bar so the visitor can return to the shop.
 
 ## Principles
 
@@ -87,7 +87,7 @@ Focus for shop actions is a 2px ring-colored outline. Respect `prefers-reduced-m
 
 ## Cards
 
-- `storeCardClass`: home, location, and wholesale store cards. Mobile shadow, border from `md` up. Address uses `displayLabelClass` at `text-2xl`.
+- `storeCardClass`: home and location store cards. Mobile shadow, border from `md` up. Address uses `displayLabelClass` at `text-2xl`.
 - `panelClass`: bordered white panel for empty states, checkout, orders, and the age gate. Add padding at the call site.
 - Category tiles stay `rounded-2xl`. Image scale on hover is 1.04 over 200ms.
 - Product cards: image and name scale to 1.05 over 200ms. Do not scale the name past the image.
@@ -98,6 +98,15 @@ Focus for shop actions is a 2px ring-colored outline. Respect `prefers-reduced-m
 - Menu motion is 300ms ease-out. Category tiles and product cards are 200ms.
 - Commit and quiet pills move in 200ms. Do not use a 600ms color fade.
 - Do not add bounce, parallax scroll, or decorative gradients.
+
+## Loading screen
+
+The first visit, a refresh, and a slower page change cover the shop with a full-viewport `bg-stage` screen. The Ron Depot logo sits in the center, larger than the header mark, with a loading wheel under it. There is no visible blurb. Screen readers hear `States.loading`.
+
+- The cover is `src/components/shop/loading-screen.tsx`. It sits above the age gate so the unfinished page stays hidden.
+- The wheel is a white track with a brand-red arc. It spins only when `prefers-reduced-motion` is not set.
+- The first-load cover fades out over 200ms once the document is ready. Reduced motion skips the fade. There is no extra wait after the page is ready.
+- Fast, already-prefetched navigations skip the screen. Footer streaming and cart hydration keep their small loading text.
 
 ## Hero
 
@@ -110,6 +119,15 @@ The home hero keeps the three campaign posters and the stage. It does not add a 
 - Interval stays 5 seconds. Pause while the pointer is over the hero or focus is inside it.
 - No previous/next arrow buttons. Keep the dot buttons and the horizontal swipe.
 - Reduced motion: show the active poster still, with no zoom and no autoplay.
+
+## Wholesale
+
+The wholesale page is a fake staff entrance. It does not sign anyone in and does not open `/admin`.
+
+- Chrome on this route is the stage header with the logo only. Footer, cart notice, and product search stay off.
+- The column uses `PageFrame` `width="form"`. The title uses `pageTitleClass`. A short staff line sits under the title.
+- The form sits in `panelClass`. Email and password start empty. Submit uses `Button` `variant="commit"` and does nothing.
+- There is no create-account link and no forgot-password link.
 
 ## Location
 

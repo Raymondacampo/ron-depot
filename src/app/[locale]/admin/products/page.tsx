@@ -1,7 +1,7 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Suspense } from "react";
 
-import { LoadingLabel } from "@/components/shop/loading-label";
+import { LoadingScreen } from "@/components/shop/loading-screen";
 import { Link } from "@/lib/i18n/navigation";
 import { listAdminProducts } from "@/server/catalog";
 
@@ -51,7 +51,7 @@ export default async function AdminProductsPage({
   const { locale } = await params;
   setRequestLocale(locale);
   return (
-    <Suspense fallback={<div className="px-4 py-8"><LoadingLabel /></div>}>
+    <Suspense fallback={<LoadingScreen />}>
       <ProductTable />
     </Suspense>
   );

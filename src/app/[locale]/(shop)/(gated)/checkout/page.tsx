@@ -2,7 +2,7 @@ import { getLocale, getTranslations, setRequestLocale } from "next-intl/server";
 import { Suspense } from "react";
 
 import { CheckoutForm } from "@/components/shop/checkout-form";
-import { LoadingLabel } from "@/components/shop/loading-label";
+import { LoadingScreen } from "@/components/shop/loading-screen";
 import { PageFrame } from "@/components/shop/page-frame";
 import { introClass, pageTitleClass } from "@/components/shop/shop-styles";
 import { getCurrentSession } from "@/lib/auth/session";
@@ -44,13 +44,7 @@ export default async function CheckoutPage({ params }: { params: Promise<{ local
   setRequestLocale(locale);
 
   return (
-    <Suspense
-      fallback={
-        <PageFrame>
-          <LoadingLabel />
-        </PageFrame>
-      }
-    >
+    <Suspense fallback={<LoadingScreen />}>
       <CheckoutBody />
     </Suspense>
   );

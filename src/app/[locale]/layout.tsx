@@ -3,8 +3,11 @@ import { getMessages, getTranslations, setRequestLocale } from "next-intl/server
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 
+import { ShopChrome } from "@/components/layout/shop-chrome";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
+import { SiteLogoHeader } from "@/components/layout/site-logo-header";
+import { BootLoader } from "@/components/shop/boot-loader";
 import { CartNotice } from "@/components/shop/cart-notice";
 import { CartProvider } from "@/components/shop/cart-provider";
 import { LoadingLabel } from "@/components/shop/loading-label";
@@ -36,23 +39,30 @@ export default async function LocaleLayout({
   return (
     <NextIntlClientProvider locale={locale} messages={messages}>
       <CartProvider>
+        <BootLoader />
         <a
           href="#content"
           className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-50 focus:rounded-md focus:bg-primary focus:px-4 focus:py-3 focus:text-primary-foreground"
         >
           {t("skip")}
         </a>
-        <SiteHeader />
-        <main id="content" className="flex flex-1 flex-col">
+        <ShopChrome
+          header={<SiteHeader />}
+          logoHeader={<SiteLogoHeader />}
+          footer={
+            <Suspense fallback={<LoadingLabel />}>
+              <SiteFooter />
+            </Suspense>
+          }
+          cartNotice={<CartNotice />}
+          search={
+            <Suspense fallback={null}>
+              <ProductSearchLoader />
+            </Suspense>
+          }
+        >
           {children}
-        </main>
-        <Suspense fallback={<LoadingLabel />}>
-          <SiteFooter />
-        </Suspense>
-        <CartNotice />
-        <Suspense fallback={null}>
-          <ProductSearchLoader />
-        </Suspense>
+        </ShopChrome>
       </CartProvider>
     </NextIntlClientProvider>
   );

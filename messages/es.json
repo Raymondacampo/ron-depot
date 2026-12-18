@@ -178,10 +178,11 @@
     "ribbon": "Recoge en cualquiera de las dos"
   },
   "Wholesale": {
-    "title": "Cash & Carry para negocios",
-    "lead": "El Cash & Carry es para negocios. Los precios de mayoreo no se publican en línea.",
-    "visit": "Pasa por cualquiera de las dos tiendas. El equipo te atiende en el almacén.",
-    "instagram": "Instagram de Ron Depot"
+    "title": "Panel de administración",
+    "lead": "Acceso del personal al almacén.",
+    "email": "Correo",
+    "password": "Contraseña",
+    "submit": "Entrar"
   },
   "Auth": {
     "signInTitle": "Entra a tu cuenta",

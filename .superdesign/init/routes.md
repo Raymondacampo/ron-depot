@@ -8,7 +8,7 @@ Next.js 16 App Router. Locales `es` (default) and `en`, always prefixed (`/es/..
 | --- | --- | --- | --- |
 | `/[locale]` | `src/app/[locale]/(shop)/page.tsx` | locale | Home. Promo carousel, category tiles, two store cards with maps. |
 | `/[locale]/location` | `src/app/[locale]/(shop)/location/page.tsx` | locale | Store hours and maps. |
-| `/[locale]/wholesale` | `src/app/[locale]/(shop)/wholesale/page.tsx` | locale | Cash-and-carry wholesale pitch, hours, and maps. |
+| `/[locale]/wholesale` | `src/app/[locale]/(shop)/wholesale/page.tsx` | locale | Fake admin-panel sign-in. Logo-only header. The form does not authenticate. |
 | `/[locale]/catalog/[category]` | `src/app/[locale]/(shop)/(gated)/catalog/[category]/page.tsx` | locale + gated | Product grid for one category. Age gate if the cookie is missing. |
 | `/[locale]/products/[slug]` | `src/app/[locale]/(shop)/(gated)/products/[slug]/page.tsx` | locale + gated | Product detail and add to cart. |
 | `/[locale]/cart` | `src/app/[locale]/(shop)/(gated)/cart/page.tsx` | locale + gated | Cart lines and checkout link. |
