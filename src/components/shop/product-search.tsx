@@ -79,6 +79,15 @@ export function ProductSearch({
   const [hugWidth, setHugWidth] = useState<number | null>(null);
   const [expandedWidth, setExpandedWidth] = useState(DESKTOP_EXPANDED_PX);
   const [query, setQuery] = useState("");
+  const [searchPath, setSearchPath] = useState(pathname);
+
+  if (searchPath !== pathname) {
+    setSearchPath(pathname);
+    setOverlayOpen(false);
+    setDesktopActive(false);
+    setQuery("");
+    setMobileExpanded(true);
+  }
 
   const hidden =
     pathname.startsWith("/admin") ||
@@ -226,13 +235,6 @@ export function ProductSearch({
       inputRef.current?.focus();
     }
   }, [desktopActive]);
-
-  useEffect(() => {
-    setOverlayOpen(false);
-    setDesktopActive(false);
-    setQuery("");
-    setMobileExpanded(true);
-  }, [pathname]);
 
   useLayoutEffect(() => {
     if (!desktop || desktopActive || !fieldRef.current) {

@@ -103,7 +103,6 @@ export function CartNotice() {
 
   useLayoutEffect(() => {
     if (addNoticeId === 0) {
-      setDesktopTop(null);
       return;
     }
 
@@ -130,7 +129,7 @@ export function CartNotice() {
   return (
     <div
       className="pointer-events-none fixed inset-x-0 bottom-0 z-50 md:inset-x-auto md:right-4 md:bottom-auto md:left-auto"
-      style={desktopTop !== null ? { top: desktopTop } : undefined}
+      style={addNoticeId !== 0 && desktopTop !== null ? { top: desktopTop } : undefined}
     >
       <div
         key={addNotice.id}

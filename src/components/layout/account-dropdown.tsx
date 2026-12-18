@@ -18,10 +18,12 @@ export function AccountDropdown({ isAdmin }: { isAdmin: boolean }) {
   const rootRef = useRef<HTMLDivElement>(null);
   const buttonRef = useRef<HTMLButtonElement>(null);
   const [open, setOpen] = useState(false);
+  const [openPath, setOpenPath] = useState(pathname);
 
-  useEffect(() => {
+  if (openPath !== pathname) {
+    setOpenPath(pathname);
     setOpen(false);
-  }, [pathname]);
+  }
 
   useEffect(() => {
     if (!open) return;

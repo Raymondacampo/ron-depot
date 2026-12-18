@@ -33,6 +33,13 @@ export function DrinksMenu() {
   const focusOnOpen = useRef(false);
   const [present, setPresent] = useState(false);
   const [open, setOpen] = useState(false);
+  const [menuPath, setMenuPath] = useState(pathname);
+
+  if (menuPath !== pathname) {
+    setMenuPath(pathname);
+    setOpen(false);
+    setPresent(false);
+  }
 
   const clearCloseTimer = useCallback(() => {
     if (closeTimer.current !== null) {
@@ -84,8 +91,9 @@ export function DrinksMenu() {
   }, [clearCloseTimer, hide]);
 
   useEffect(() => {
-    hide();
-  }, [pathname, hide]);
+    clearCloseTimer();
+    clearHideTimer();
+  }, [pathname, clearCloseTimer, clearHideTimer]);
 
   useEffect(() => {
     const media = window.matchMedia("(max-width: 767px)");

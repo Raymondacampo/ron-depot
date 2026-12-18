@@ -1,8 +1,18 @@
 "use client";
 
-import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useMemo,
+  useRef,
+  useState,
+  useSyncExternalStore,
+} from "react";
 
 import { CART_KEY } from "@/lib/catalog";
+
+const CART_EVENT = "ron-depot-cart";
 
 export type CartLine = {
   variantId: string;
@@ -34,10 +44,9 @@ type CartContextValue = {
 
 const CartContext = createContext<CartContextValue | null>(null);
 
-function readCart(): CartLine[] {
+function parseCart(raw: string): CartLine[] {
   try {
-    const raw = localStorage.getItem(CART_KEY);
-    const parsed = JSON.parse(raw ?? "[]") as unknown;
+    const parsed = JSON.parse(raw) as unknown;
     if (!Array.isArray(parsed)) {
       return [];
     }
@@ -57,23 +66,44 @@ function readCart(): CartLine[] {
   }
 }
 
+function readCart(): CartLine[] {
+  return parseCart(localStorage.getItem(CART_KEY) ?? "[]");
+}
+
 function writeCart(lines: CartLine[]) {
   localStorage.setItem(CART_KEY, JSON.stringify(lines));
+  window.dispatchEvent(new Event(CART_EVENT));
+}
+
+function subscribeCart(onStoreChange: () => void) {
+  window.addEventListener("storage", onStoreChange);
+  window.addEventListener(CART_EVENT, onStoreChange);
+  return () => {
+    window.removeEventListener("storage", onStoreChange);
+    window.removeEventListener(CART_EVENT, onStoreChange);
+  };
+}
+
+function getCartSnapshot() {
+  return localStorage.getItem(CART_KEY) ?? "[]";
+}
+
+function getServerCartSnapshot() {
+  return "[]";
+}
+
+function subscribeReady() {
+  return () => {};
 }
 
 export function CartProvider({ children }: { children: React.ReactNode }) {
-  const [lines, setLines] = useState<CartLine[]>([]);
-  const [ready, setReady] = useState(false);
+  const raw = useSyncExternalStore(subscribeCart, getCartSnapshot, getServerCartSnapshot);
+  const ready = useSyncExternalStore(subscribeReady, () => true, () => false);
+  const lines = useMemo(() => parseCart(raw), [raw]);
   const [addNotice, setAddNotice] = useState<AddNotice | null>(null);
   const addNoticeIdRef = useRef(0);
 
-  useEffect(() => {
-    setLines(readCart());
-    setReady(true);
-  }, []);
-
   const commit = useCallback((next: CartLine[]) => {
-    setLines(next);
     writeCart(next);
   }, []);
 
