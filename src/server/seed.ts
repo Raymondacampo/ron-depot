@@ -1,4 +1,4 @@
-import { mkdir, writeFile } from "node:fs/promises";
+import { access, mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
 
 import { hashPassword } from "better-auth/crypto";
@@ -33,6 +33,16 @@ function placeholderSvg(title: string, color: string) {
   <path d="M158 96h84l16 46v230c0 28-26 48-58 48s-58-20-58-48V142z" fill="${color}"/>
   <text x="200" y="470" text-anchor="middle" font-family="sans-serif" font-size="${fontSize}" fill="#12141A">${safe}</text>
 </svg>`;
+}
+
+async function productImageUrl(slug: string) {
+  const photoPath = path.join(process.cwd(), "public/products", `${slug}.jpg`);
+  try {
+    await access(photoPath);
+    return `/products/${slug}.jpg`;
+  } catch {
+    return `/placeholders/${slug}.svg`;
+  }
 }
 
 async function writePlaceholders() {
@@ -137,7 +147,7 @@ async function main() {
       .limit(1);
 
     const onOffer = item.isOnOffer ?? false;
-    const imageUrl = `/placeholders/${item.slug}.svg`;
+    const imageUrl = await productImageUrl(item.slug);
     const productId =
       existing?.id ??
       (
