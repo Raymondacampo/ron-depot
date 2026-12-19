@@ -12,17 +12,11 @@ import { rankSearchResults, type SearchableProduct } from "@/lib/search";
 
 const DESKTOP_QUERY = "(min-width: 768px)";
 const VIEWPORT_INSET_PX = 16;
-const HEADER_GAP_PX = 12;
 const DESKTOP_EXPANDED_PX = 28 * 16;
 const SCROLL_DELTA_PX = 8;
 
-function mobileSearchTop() {
-  const header = document.querySelector<HTMLElement>("[data-site-header]");
-  const headerBottom = header?.getBoundingClientRect().bottom ?? 0;
-  if (headerBottom <= 0) {
-    return VIEWPORT_INSET_PX;
-  }
-  return Math.max(VIEWPORT_INSET_PX, Math.round(headerBottom + HEADER_GAP_PX));
+function searchVisible(pathname: string) {
+  return pathname === "/" || pathname.startsWith("/catalog/");
 }
 
 function desktopExpandedWidth() {
@@ -72,7 +66,6 @@ export function ProductSearch({
   const lastScrollY = useRef(0);
   const [desktop, setDesktop] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
-  const [mobileTop, setMobileTop] = useState(VIEWPORT_INSET_PX);
   const [mobileExpanded, setMobileExpanded] = useState(true);
   const [overlayOpen, setOverlayOpen] = useState(false);
   const [desktopActive, setDesktopActive] = useState(false);
@@ -89,11 +82,7 @@ export function ProductSearch({
     setMobileExpanded(true);
   }
 
-  const hidden =
-    pathname.startsWith("/admin") ||
-    pathname.startsWith("/age-restricted") ||
-    pathname === "/wholesale" ||
-    pathname.startsWith("/wholesale/");
+  const hidden = !searchVisible(pathname);
 
   const results = useMemo(
     () =>
@@ -125,9 +114,6 @@ export function ProductSearch({
     const syncViewport = () => {
       setDesktop(media.matches);
       setExpandedWidth(desktopExpandedWidth());
-      if (!media.matches) {
-        setMobileTop(mobileSearchTop());
-      }
     };
     syncViewport();
     media.addEventListener("change", syncViewport);
@@ -137,20 +123,6 @@ export function ProductSearch({
       window.removeEventListener("resize", syncViewport);
     };
   }, []);
-
-  useLayoutEffect(() => {
-    if (desktop || overlayOpen) {
-      return;
-    }
-    const update = () => setMobileTop(mobileSearchTop());
-    update();
-    window.addEventListener("scroll", update, { passive: true });
-    window.addEventListener("resize", update);
-    return () => {
-      window.removeEventListener("scroll", update);
-      window.removeEventListener("resize", update);
-    };
-  }, [desktop, overlayOpen]);
 
   useEffect(() => {
     const syncMenu = () => {
@@ -330,7 +302,7 @@ export function ProductSearch({
       </div>
 
       {overlayOpen ? null : (
-        <div className="fixed left-4 z-40 md:hidden" style={{ top: mobileTop }}>
+        <div className="fixed right-4 bottom-[max(1rem,env(safe-area-inset-bottom))] z-40 flex justify-end md:hidden">
           <button
             type="button"
             className={cn(
